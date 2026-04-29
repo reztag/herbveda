@@ -1,83 +1,140 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { signOut } from "firebase/auth";
-import { auth } from "../firebase";
-// Import Lucide icons for a professional look
-import { Home, MapPin, Camera, Leaf, Search, LogOut, ChevronRight, ChevronDown } from "lucide-react";
+import React, { useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import {
+  ChevronDown,
+  ChevronRight,
+  Compass,
+  Home,
+  Leaf,
+  LogOut,
+  MapPin,
+  ScanSearch,
+  Search,
+  Sparkles,
+} from 'lucide-react';
+import { useAuthState } from '../context/AuthContext';
+import { CATEGORY_META } from '../lib/ui-content';
+
+const routeClass = ({ isActive }) =>
+  `group flex items-center rounded-[1.5rem] px-3 py-3 transition ${
+    isActive
+      ? 'bg-white text-[var(--leaf-deep)] shadow-md ring-1 ring-[rgba(47,122,69,0.1)]'
+      : 'text-[var(--muted)] hover:bg-white/70 hover:text-[var(--leaf-deep)]'
+  }`;
 
 const Sidebar = () => {
-  const [isOpen, setIsOpen] = useState(true); 
-  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(true);
   const navigate = useNavigate();
+  const { isGuest, logout, user } = useAuthState();
 
   const handleLogout = async () => {
     try {
-      await signOut(auth);
-      navigate("/login");
+      await logout();
+      navigate('/login');
     } catch (error) {
-      console.error("Error logging out:", error);
+      console.error('Error logging out:', error);
     }
   };
 
   return (
-    <div className={`bg-green-100/70 border-r border-green-200 min-h-screen flex flex-col transition-all duration-300 sticky top-0 h-screen ${isOpen ? "w-64" : "w-20"}`}>
-      <div className="p-4 flex justify-end">
-        <button onClick={() => setIsOpen(!isOpen)} className="text-green-800 font-bold hover:bg-green-200 p-2 rounded-xl transition">
-          {isOpen ? "⬅" : "☰"}
+    <aside className={`relative z-10 flex h-screen flex-col border-r border-[var(--line)] bg-[linear-gradient(180deg,rgba(221,240,208,0.78),rgba(248,243,230,0.94))] px-3 py-4 transition-all duration-300 ${isOpen ? 'w-72' : 'w-24'}`}>
+      <div className="botanical-noise absolute inset-0 opacity-35" />
+      <div className="relative flex items-center justify-between px-2 pb-4">
+        {isOpen ? (
+          <div>
+            <p className="text-[13px] font-black uppercase tracking-[0.22em] text-[var(--leaf-deep)]/88">Garden menu</p>
+            <p className="mt-2 max-w-[13rem] text-sm font-semibold leading-6 text-[var(--leaf-deep)]/78">
+              Cheerful routes for herbs, maps, and scans.
+            </p>
+          </div>
+        ) : null}
+        <button onClick={() => setIsOpen((value) => !value)} className="rounded-2xl bg-white/70 p-3 text-[var(--leaf-deep)] shadow-sm transition hover:bg-white">
+          <ChevronRight size={18} className={`transition ${isOpen ? 'rotate-180' : ''}`} />
         </button>
       </div>
 
-      <div className="flex flex-col space-y-2 px-3 flex-grow">
-        {/* Garden Home */}
-        <Link to="/" className="flex items-center text-green-700 hover:bg-green-200 rounded-2xl px-3 py-3 transition group">
-          <Home size={20} className="group-hover:scale-110 transition-transform" />
-          {isOpen && <span className="ml-3 font-bold text-xs uppercase tracking-widest">Garden Home</span>}
-        </Link>
+      <div className="relative flex flex-1 flex-col gap-2 px-2">
+        <NavLink to="/" end className={routeClass}>
+          <Home size={20} className="shrink-0 transition group-hover:scale-110" />
+          {isOpen ? <span className="ml-3 text-xs font-black uppercase tracking-[0.2em]">Garden Home</span> : null}
+        </NavLink>
 
-        {/* Nearby Nursery */}
-        <Link to="/nearby-nurseries" className="flex items-center text-green-700 hover:bg-green-200 rounded-2xl px-3 py-3 transition group">
-          <MapPin size={20} className="group-hover:scale-110 transition-transform" />
-          {isOpen && <span className="ml-3 font-bold text-xs uppercase tracking-widest">Nearby Nursery</span>}
-        </Link>
+        <NavLink to="/search" className={routeClass}>
+          <Search size={20} className="shrink-0 transition group-hover:scale-110" />
+          {isOpen ? <span className="ml-3 text-xs font-black uppercase tracking-[0.2em]">Find a Plant</span> : null}
+        </NavLink>
 
-        {/* --- NEW: AI IDENTIFIER --- */}
-        <Link to="/identify" className="flex items-center text-green-700 hover:bg-green-200 rounded-2xl px-3 py-3 transition group bg-green-200/50 border border-green-300/50">
-          <Camera size={20} className="text-green-800 group-hover:scale-110 transition-transform" />
-          {isOpen && <span className="ml-3 font-black text-xs uppercase tracking-widest text-green-800">AI Identifier</span>}
-        </Link>
-
-        {/* Categories Dropdown */}
-        <div>
-          <button onClick={() => { if (!isOpen) setIsOpen(true); setIsCategoriesOpen(!isCategoriesOpen); }} className="flex items-center w-full text-left text-green-700 hover:bg-green-200 rounded-2xl px-3 py-3 transition group">
-            <Leaf size={20} className="group-hover:scale-110 transition-transform" />
-            {isOpen && (
-              <><span className="ml-3 font-bold flex-grow text-xs uppercase tracking-widest">Categories</span>
-              {isCategoriesOpen ? <ChevronDown size={14}/> : <ChevronRight size={14}/>}</>
-            )}
-          </button>
-          {isCategoriesOpen && isOpen && (
-            <div className="ml-9 mt-1 flex flex-col space-y-1 border-l-2 border-green-200 pl-4 py-2">
-              <Link to="/category/Medicinal" className="text-green-600 hover:text-green-800 text-[10px] font-bold uppercase tracking-tighter transition py-1">Medicinal</Link>
-              <Link to="/category/Culinary" className="text-green-600 hover:text-green-800 text-[10px] font-bold uppercase tracking-tighter transition py-1">Culinary</Link>
-              <Link to="/category/Aromatic" className="text-green-600 hover:text-green-800 text-[10px] font-bold uppercase tracking-tighter transition py-1">Aromatic</Link>
+        <NavLink to="/identify" className={routeClass}>
+          <ScanSearch size={20} className="shrink-0 transition group-hover:scale-110" />
+          {isOpen ? (
+            <div className="ml-3 flex items-center gap-2">
+              <span className="text-xs font-black uppercase tracking-[0.2em]">AI Identifier</span>
+              <span className="rounded-full bg-[rgba(231,186,87,0.24)] px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-[var(--leaf-deep)]">live</span>
             </div>
-          )}
+          ) : null}
+        </NavLink>
+
+        <NavLink to="/nearby-nurseries" className={routeClass}>
+          <MapPin size={20} className="shrink-0 transition group-hover:scale-110" />
+          {isOpen ? <span className="ml-3 text-xs font-black uppercase tracking-[0.2em]">Nearby Nursery</span> : null}
+        </NavLink>
+
+        <div>
+          <button
+            type="button"
+            onClick={() => {
+              if (!isOpen) setIsOpen(true);
+              setIsCategoriesOpen((value) => !value);
+            }}
+            className="group flex w-full items-center rounded-[1.5rem] px-3 py-3 text-left text-[var(--muted)] transition hover:bg-white/70 hover:text-[var(--leaf-deep)]"
+          >
+            <Leaf size={20} className="shrink-0 transition group-hover:scale-110" />
+            {isOpen ? (
+              <>
+                <span className="ml-3 flex-grow text-xs font-black uppercase tracking-[0.2em]">Categories</span>
+                {isCategoriesOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+              </>
+            ) : null}
+          </button>
+
+          {isOpen && isCategoriesOpen ? (
+            <div className="ml-7 mt-2 flex flex-col gap-2 border-l border-[rgba(47,122,69,0.12)] pl-4">
+              {Object.values(CATEGORY_META).map((category) => (
+                <NavLink key={category.title} to={`/category/${category.title}`} className="rounded-2xl px-3 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--muted)] transition hover:bg-white/70 hover:text-[var(--leaf-deep)]">
+                  {category.title}
+                </NavLink>
+              ))}
+            </div>
+          ) : null}
         </div>
 
-        {/* Find a Plant */}
-        <Link to="/search" className="flex items-center text-green-700 hover:bg-green-200 rounded-2xl px-3 py-3 transition group">
-          <Search size={20} className="group-hover:scale-110 transition-transform" />
-          {isOpen && <span className="ml-3 font-bold text-xs uppercase tracking-widest">Find a Plant</span>}
-        </Link>
+        {isOpen ? (
+          <div className="botanical-shell mt-4 rounded-[1.8rem] border-[rgba(47,122,69,0.12)] bg-[linear-gradient(135deg,rgba(255,249,239,0.96),rgba(232,243,221,0.94))] p-4">
+            <div className="flex items-center gap-2 text-[var(--leaf-deep)]">
+              <Compass size={16} />
+              <p className="text-[11px] font-black uppercase tracking-[0.2em]">Today's trail</p>
+            </div>
+            <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+              Start with a plant search, compare categories, then hop into the nursery map if you want to bring one home.
+            </p>
+          </div>
+        ) : null}
       </div>
 
-      <div className="p-4 border-t border-green-200">
-        <button onClick={handleLogout} className="flex items-center w-full text-red-600 hover:bg-red-50 rounded-2xl px-3 py-3 transition group">
-          <LogOut size={20} className="group-hover:translate-x-1 transition-transform" />
-          {isOpen && <span className="ml-3 font-bold text-xs uppercase tracking-widest">Logout</span>}
+      <div className="relative border-t border-[var(--line)] px-2 pt-4">
+        {isOpen ? (
+          <div className="mb-3 flex items-center gap-2 px-3 text-[11px] font-black uppercase tracking-[0.18em] text-[var(--muted)]">
+            <Sparkles size={13} className="text-[var(--gold)]" />
+            {isGuest ? 'Guest session' : user?.displayName ? `${user.displayName.split(' ')[0]}'s session` : 'Garden session'}
+          </div>
+        ) : null}
+        <button onClick={handleLogout} className="group flex w-full items-center rounded-[1.5rem] px-3 py-3 text-[#aa4538] transition hover:bg-[#fff0ec]">
+          <LogOut size={20} className="shrink-0 transition group-hover:translate-x-1" />
+          {isOpen ? <span className="ml-3 text-xs font-black uppercase tracking-[0.2em]">{isGuest ? 'Exit guest mode' : 'Logout'}</span> : null}
         </button>
       </div>
-    </div>
+    </aside>
   );
 };
 

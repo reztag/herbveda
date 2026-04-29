@@ -1,37 +1,28 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Navigate } from 'react-router-dom';
-import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '../firebase';
+import { useAuthState } from '../context/AuthContext';
 
 const ProtectedRoute = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Listen for the auth state changes
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      setLoading(false); // We know the status now, stop loading
-    });
-
-    return () => unsubscribe();
-  }, []);
+  const { user, isGuest, loading } = useAuthState();
 
   if (loading) {
-    // Show a loading spinner while checking with Firebase
     return (
-      <div className="min-h-screen flex items-center justify-center bg-green-50 text-green-800 font-bold">
-        Checking your credentials...
+      <div className="flex min-h-screen items-center justify-center bg-[var(--canvas)] px-6 text-center">
+        <div className="botanical-shell max-w-md p-8">
+          <p className="botanical-chip mx-auto w-fit">Checking your credentials</p>
+          <h2 className="botanical-title mt-5 text-3xl text-[var(--leaf-deep)]">Opening the garden gate</h2>
+          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+            HerbVeda is confirming your session before loading the library.
+          </p>
+        </div>
       </div>
     );
   }
 
-  // If user is not logged in, redirect to Login Page
-  if (!user) {
+  if (!user && !isGuest) {
     return <Navigate to="/login" />;
   }
 
-  // If user is logged in, show the actual page (children)
   return children;
 };
 

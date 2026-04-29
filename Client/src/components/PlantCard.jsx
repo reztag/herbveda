@@ -1,47 +1,42 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, Leaf } from 'lucide-react';
+import { getPlantFallbackImage, getPlantImage, getPlantScientificName, getPlantSummary } from '../lib/ui-content';
 
 const PlantCard = ({ plant }) => {
-  // Use plant.image if your backend returns 'image', otherwise fallback to plant.imageUrl
-  const displayImage = plant.image || plant.imageUrl || 'https://via.placeholder.com/400x300';
-
   return (
     <Link to={`/plant/${plant._id}`} className="group">
-      <div className="bg-white rounded-2xl shadow-sm border border-green-50 overflow-hidden hover:shadow-xl transition-all duration-300 h-full flex flex-col">
-        
-        {/* Image Container with Zoom Effect */}
-        <div className="relative h-48 overflow-hidden">
-          <img 
-            src={displayImage} 
+      <div className="botanical-card h-full overflow-hidden">
+        <div className="relative h-56 overflow-hidden">
+          <img
+            src={getPlantImage(plant)}
             alt={plant.name}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = getPlantFallbackImage(plant);
+            }}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
-          {plant.category && (
-            <div className="absolute top-3 left-3">
-              <span className="bg-white/90 backdrop-blur-sm text-green-700 text-[10px] font-black uppercase px-2 py-1 rounded-lg shadow-sm border border-green-100">
+          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(20,36,25,0.6)] via-transparent to-transparent" />
+          {plant.category ? (
+            <div className="absolute left-4 top-4">
+              <span className="botanical-chip !bg-white/88 !text-[var(--leaf-deep)]">
+                <Leaf size={12} />
                 {plant.category}
               </span>
             </div>
-          )}
+          ) : null}
         </div>
 
-        {/* Content Section */}
-        <div className="p-5 flex flex-col flex-grow">
-          <h3 className="text-xl font-extrabold text-gray-800 group-hover:text-green-700 transition-colors">
+        <div className="flex flex-col p-5">
+          <h3 className="botanical-title text-2xl text-[var(--ink)] transition-colors group-hover:text-[var(--leaf)]">
             {plant.name}
           </h3>
-          <p className="text-xs text-green-600 font-medium italic mb-2">
-            {plant.scientificName}
-          </p>
-          
-          <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">
-            {plant.description || "Discover the herbal benefits and traditional uses of this plant in our garden."}
-          </p>
-          
-          {/* Decorative Footer */}
-          <div className="mt-auto pt-4 flex items-center justify-between text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-            <span>View Details</span>
-            <span className="text-green-500">→</span>
+          <p className="mb-3 text-sm italic text-[var(--leaf)]/80">{getPlantScientificName(plant)}</p>
+          <p className="text-sm leading-6 text-[var(--muted)]">{getPlantSummary(plant)}</p>
+          <div className="mt-auto flex items-center justify-between pt-5 text-[11px] font-black uppercase tracking-[0.18em] text-[var(--muted)]">
+            <span>View details</span>
+            <ArrowRight size={16} className="text-[var(--leaf)] transition group-hover:translate-x-1" />
           </div>
         </div>
       </div>

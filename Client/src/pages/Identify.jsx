@@ -1,189 +1,147 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Leaf, Loader2, Info, CheckCircle2, Search, Camera, X, AlertTriangle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, Leaf, Loader2, Search } from 'lucide-react';
+import ImageUploader from '../components/ImageUploader';
 
-// --- SUB-COMPONENT: ImageUploader ---
-const ImageUploader = ({ onImageSelect, selectedImage, clearImage }) => {
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        onImageSelect(URL.createObjectURL(file), reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  return (
-    <div className="relative group">
-      <div className="aspect-square bg-green-50/50 rounded-[3rem] border-4 border-dashed border-green-100 flex items-center justify-center overflow-hidden relative transition-all hover:border-green-300">
-        {selectedImage ? (
-          <>
-            <img src={selectedImage} className="w-full h-full object-cover" alt="Preview" />
-            <button 
-              onClick={(e) => { e.preventDefault(); clearImage(); }}
-              className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-md hover:bg-red-500 hover:text-white transition-all z-10"
-            >
-              <X size={20} />
-            </button>
-          </>
-        ) : (
-          <div className="text-center p-6 cursor-pointer">
-            <div className="bg-white p-6 rounded-full shadow-sm mb-4 inline-block text-green-200 group-hover:text-green-500 transition-colors">
-              <Camera size={48} />
-            </div>
-            <p className="text-[10px] font-black text-green-800 uppercase tracking-widest mb-1">Upload Herb Photo</p>
-            <p className="text-[9px] text-gray-400 font-bold uppercase tracking-tighter">Click or Drag & Drop</p>
-          </div>
-        )}
-        <input 
-          type="file" 
-          className="absolute inset-0 opacity-0 cursor-pointer" 
-          onChange={handleFileChange}
-          accept="image/*"
-        />
-      </div>
-    </div>
-  );
-};
-
-// --- MAIN PAGE: Identify ---
 const Identify = () => {
   const navigate = useNavigate();
   const [preview, setPreview] = useState(null);
-  const [base64, setBase64] = useState("");
+  const [base64, setBase64] = useState('');
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const handleImageSelect = (url, base64Str) => {
     setPreview(url);
     setBase64(base64Str);
-    setResult(null); 
+    setResult(null);
   };
 
   const clearImage = () => {
     setPreview(null);
-    setBase64("");
+    setBase64('');
     setResult(null);
   };
 
   const startAnalysis = async () => {
     if (!base64) return;
     setLoading(true);
-    
-    try {
-      // 🔑 Replace with your actual Kindwise API Key
-      const API_KEY = "NHkBSdvg8nsdgm7DE9IrArdLHWPS8D8lGjBPQzvp6o8HIA7JmG"; 
-      
-      const cleanBase64 = base64.includes(",") ? base64.split(",")[1] : base64;
 
-      const response = await fetch("https://api.plant.id/v2/identify", {
-        method: "POST",
+    try {
+      const API_KEY = 'NHkBSdvg8nsdgm7DE9IrArdLHWPS8D8lGjBPQzvp6o8HIA7JmG';
+
+      const response = await fetch('https://api.plant.id/v2/identify', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          "Api-Key": API_KEY
+          'Content-Type': 'application/json',
+          'Api-Key': API_KEY,
         },
         body: JSON.stringify({
-          images: [cleanBase64],
-          organs: ["leaf", "flower", "fruit"],
-          plant_details: ["common_names", "wiki_description"]
-        })
+          images: [base64],
+          organs: ['leaf', 'flower', 'fruit'],
+          plant_details: ['common_names', 'wiki_description'],
+        }),
       });
 
-      if (!response.ok) throw new Error("API call rejected");
+      if (!response.ok) throw new Error('API call rejected');
 
       const data = await response.json();
-      if (data.suggestions && data.suggestions.length > 0) {
+      if (data.suggestions?.length) {
         setResult(data.suggestions[0]);
       }
     } catch (error) {
-      console.error("AI Error:", error);
-      alert("Error identifying plant. Ensure image is clear and API key is valid.");
+      console.error('AI Error:', error);
+      alert('Error identifying plant. Ensure image is clear and API key is valid.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="p-6 md:p-12 max-w-6xl mx-auto bg-white min-h-screen">
-      <div className="mb-12">
-        <h1 className="text-4xl font-black text-gray-900 tracking-tight">AI Botanical Scanner</h1>
-        <p className="text-green-600 font-bold flex items-center gap-2 mt-2 uppercase text-[10px] tracking-widest">
-          <Leaf size={14} fill="currentColor" /> Identifying 250,000+ Plant Species
-        </p>
-      </div>
+    <div className="min-h-screen px-5 py-6 md:px-8 md:py-8">
+      <div className="mx-auto max-w-7xl space-y-8">
+        <section className="botanical-shell p-8">
+          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[var(--leaf-deep)]/72">AI botanical scanner</p>
+          <h1 className="botanical-title mt-3 text-5xl text-[var(--ink)]">Identify a plant from a photo</h1>
+          <p className="mt-4 max-w-2xl text-base leading-8 text-[var(--muted)]">
+            The visual polish now matches the rest of the garden: softer panels, richer spacing, and clearer feedback around the scan flow.
+          </p>
+        </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-        {/* LEFT SECTION */}
-        <div className="space-y-8">
-          <ImageUploader 
-            onImageSelect={handleImageSelect} 
-            selectedImage={preview} 
-            clearImage={clearImage} 
-          />
-          
-          <button 
-            onClick={startAnalysis}
-            disabled={!base64 || loading}
-            className="w-full bg-green-600 text-white py-6 rounded-[2rem] font-black text-xs uppercase tracking-[0.3em] shadow-2xl hover:bg-green-700 disabled:bg-gray-100 disabled:text-gray-300 transition-all flex items-center justify-center gap-3"
-          >
-            {loading ? <Loader2 className="animate-spin" /> : <CheckCircle2 size={20} />}
-            {loading ? "Analyzing Botanical DNA..." : "Scan This Plant"}
-          </button>
-        </div>
+        <section className="grid gap-8 lg:grid-cols-[0.88fr,1.12fr]">
+          <div className="space-y-6">
+            <div className="botanical-shell p-6">
+              <ImageUploader
+                onImageSelect={handleImageSelect}
+                selectedImage={preview}
+                clearImage={clearImage}
+                label="Upload a leaf or flower photo"
+                helperText="A sharp, well-lit image gives the scanner a better chance of finding the right match."
+              />
+            </div>
 
-        {/* RIGHT SECTION (RESULTS) */}
-        <div className="bg-green-50/40 rounded-[3.5rem] p-10 border border-green-100 min-h-[500px] flex flex-col justify-center relative">
-          {result ? (
-            <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
-              
-              {/* Confidence Badge */}
-              <div className="flex items-center gap-3 mb-6">
-                <span className={`text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-sm ${result.probability > 0.7 ? 'bg-green-600 text-white' : 'bg-amber-500 text-white'}`}>
-                  {(result.probability * 100).toFixed(0)}% Match
-                </span>
-                {result.probability < 0.7 && (
-                  <span className="text-[9px] font-bold text-amber-700 flex items-center gap-1 uppercase tracking-tighter">
-                    <AlertTriangle size={12} /> Low Confidence
+            <button
+              onClick={startAnalysis}
+              disabled={!base64 || loading}
+              className="botanical-button w-full justify-center py-5 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {loading ? <Loader2 className="animate-spin" /> : <CheckCircle2 size={18} />}
+              {loading ? 'Analyzing botanical DNA...' : 'Scan this plant'}
+            </button>
+          </div>
+
+          <div className="botanical-shell p-8">
+            {result ? (
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className={`rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] ${result.probability > 0.7 ? 'bg-[var(--leaf)] text-white' : 'bg-[var(--gold)]/85 text-[var(--ink)]'}`}>
+                    {(result.probability * 100).toFixed(0)}% match
                   </span>
-                )}
-              </div>
-              
-              <h2 className="text-5xl font-black text-gray-900 mb-2 tracking-tight capitalize">
-                {result.plant_name}
-              </h2>
-              
-              <p className="text-sm font-bold text-green-700 italic mb-10">
-                Commonly known as: {result.plant_details?.common_names?.slice(0, 2).join(", ") || "No common names found"}
-              </p>
+                  {result.probability < 0.7 ? (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#9d6728]">
+                      <AlertTriangle size={12} />
+                      Low confidence
+                    </span>
+                  ) : null}
+                </div>
 
-              <div className="space-y-4">
-                <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-green-100 flex items-start gap-4">
-                  <div className="bg-green-100 p-3 rounded-2xl text-green-600"><Info size={24} /></div>
-                  <div>
-                    <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Medicinal Context</h4>
-                    <p className="text-xs text-gray-600 leading-relaxed font-medium">
-                      Markers for {result.plant_name} identified. Search our database to see verified Ayurvedic uses.
-                    </p>
+                <h2 className="botanical-title mt-6 text-5xl capitalize text-[var(--ink)]">{result.plant_name}</h2>
+                <p className="mt-3 text-base italic text-[var(--leaf)]/80">
+                  Commonly known as {result.plant_details?.common_names?.slice(0, 2).join(', ') || 'an unidentified herbal friend'}.
+                </p>
+
+                <div className="mt-8 rounded-[1.8rem] border border-[var(--line)] bg-white/76 p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="rounded-2xl bg-[var(--leaf-soft)] p-3 text-[var(--leaf)]">
+                      <Info size={24} />
+                    </div>
+                    <div>
+                      <h4 className="text-[11px] font-black uppercase tracking-[0.18em] text-[var(--leaf-deep)]/72">Medicinal context</h4>
+                      <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
+                        Markers for {result.plant_name} were identified. Search the HerbVeda database to see if you already have verified uses or notes for it.
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <button 
-                  onClick={() => navigate(`/search?query=${encodeURIComponent(result.plant_name)}`)}
-                  className="w-full bg-gray-900 text-white py-5 rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-xl hover:bg-black transition-all flex items-center justify-center gap-3 mt-4"
+                <button
+                  onClick={() => navigate(`/search?q=${encodeURIComponent(result.plant_name)}`)}
+                  className="botanical-button mt-6 w-full justify-center"
                 >
-                  <Search size={18} /> Find in HerbVeda Store
+                  <Search size={16} />
+                  Find in HerbVeda
                 </button>
               </div>
-            </div>
-          ) : (
-            <div className="text-center opacity-20">
-              <Leaf size={100} className="mx-auto mb-6 text-green-900" />
-              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-green-900">Awaiting visual input</p>
-            </div>
-          )}
-        </div>
+            ) : (
+              <div className="flex min-h-[32rem] flex-col items-center justify-center text-center">
+                <Leaf size={96} className="text-[var(--leaf)]/24" />
+                <p className="mt-6 text-[11px] font-black uppercase tracking-[0.28em] text-[var(--leaf-deep)]/68">Awaiting visual input</p>
+                <p className="mt-4 max-w-sm text-sm leading-7 text-[var(--muted)]">
+                  Drop in a plant image to reveal the most likely species match and jump into the library from there.
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
       </div>
     </div>
   );

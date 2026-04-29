@@ -1,5 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Search } from 'lucide-react';
+import { fetchJson } from '../lib/api';
+import { getPlantFallbackImage, getPlantImage, getPlantScientificName } from '../lib/ui-content';
 
 const SearchResultsPage = () => {
   const [plants, setPlants] = useState([]);
@@ -15,94 +18,107 @@ const SearchResultsPage = () => {
     const fetchPlants = async () => {
       setLoading(true);
       try {
-        let url = 'http://localhost:5000/api/plants';
-        if (query) {
-           url = `http://localhost:5000/api/plants/search?query=${query}`;
-        }
-        const response = await fetch(url);
-        const data = await response.json();
+        const path = query ? `/api/plants/search?query=${encodeURIComponent(query)}` : '/api/plants';
+        const data = await fetchJson(path);
         setPlants(Array.isArray(data) ? data : []);
       } catch (error) {
-        console.error("Error fetching plants:", error);
+        console.error('Error fetching plants:', error);
+        setPlants([]);
       } finally {
         setLoading(false);
       }
     };
+
     fetchPlants();
   }, [query]);
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (searchTerm.trim()) {
-      navigate(`/search?q=${searchTerm}`);
-    } else {
-      navigate('/search');
-    }
+  const handleSearch = (event) => {
+    event.preventDefault();
+    navigate(searchTerm.trim() ? `/search?q=${encodeURIComponent(searchTerm)}` : '/search');
   };
 
   return (
-    <div className="flex-1 p-8 bg-green-50/50 min-h-screen">
-      <button 
-         onClick={() => navigate(-1)} 
-         className="text-green-600 hover:text-green-800 mb-4 flex items-center gap-1 font-semibold"
-      >
-        ← Back
-      </button>
-
-      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-        <h1 className="text-3xl font-bold text-gray-800">
-          {query ? `Results for "${query}"` : "All Plants"}
-        </h1>
-        
-        <form onSubmit={handleSearch} className="flex gap-2 w-full md:w-auto">
-          <input 
-            type="text" 
-            placeholder="Search..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600 bg-white"
-          />
-          <button className="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800 transition">
-            Search
+    <div className="min-h-screen px-5 py-6 md:px-8 md:py-8">
+      <div className="mx-auto max-w-7xl space-y-8">
+        <section className="botanical-shell p-8">
+          <button
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-2 text-sm font-bold text-[var(--leaf)] transition hover:text-[var(--leaf-deep)]"
+          >
+            <ArrowLeft size={16} />
+            Back
           </button>
-        </form>
-      </div>
 
-      {loading ? (
-        <div className="text-center py-20 text-gray-500 font-medium">Loading your garden...</div>
-      ) : plants.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {plants.map((plant) => (
-            <Link to={`/plant/${plant._id}`} key={plant._id} className="bg-white rounded-xl shadow-sm hover:shadow-md transition overflow-hidden border border-green-100 flex flex-col group">
-              <div className="h-48 overflow-hidden bg-gray-200">
-                <img 
-                  src={plant.image} 
-                  alt={plant.name} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
-                />
-              </div>
-              <div className="p-4">
-                <h3 className="text-xl font-bold text-green-900 mb-1">{plant.name}</h3>
-                <p className="text-sm text-gray-500 italic mb-2">{plant.scientificName}</p>
-                <div className="flex flex-wrap gap-2 mt-2">
-                    {plant.ailments && plant.ailments.slice(0, 2).map((tag, i) => (
-                        <span key={i} className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
-                            {tag}
+          <div className="mt-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[var(--leaf-deep)]/70">Garden search</p>
+              <h1 className="botanical-title mt-3 text-5xl text-[var(--ink)]">
+                {query ? `Results for "${query}"` : 'All Plants'}
+              </h1>
+              <p className="mt-4 max-w-2xl text-base leading-8 text-[var(--muted)]">
+                Search by ailment, mood, culinary use, symptom phrases, or plain-language questions. Gemini-backed term expansion now helps match more natural searches.
+              </p>
+            </div>
+
+            <form onSubmit={handleSearch} className="flex w-full max-w-xl flex-col gap-3 md:flex-row">
+              <input
+                type="text"
+                placeholder="Try: what helps with cough, stress tea, herbs for skin..."
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                className="botanical-input flex-1"
+              />
+              <button className="botanical-button min-w-36">
+                <Search size={16} />
+                Search
+              </button>
+            </form>
+          </div>
+        </section>
+
+        {loading ? (
+          <div className="botanical-shell p-12 text-center text-[var(--muted)]">Loading your garden...</div>
+        ) : plants.length ? (
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {plants.map((plant) => (
+              <Link key={plant._id} to={`/plant/${plant._id}`} className="group">
+                <div className="botanical-card overflow-hidden">
+                  <div className="relative h-56 overflow-hidden">
+                    <img
+                      src={getPlantImage(plant)}
+                      alt={plant.name}
+                      onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = getPlantFallbackImage(plant);
+                      }}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(20,36,25,0.58)] via-transparent to-transparent" />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="botanical-title text-2xl text-[var(--ink)]">{plant.name}</h3>
+                    <p className="mt-1 text-sm italic text-[var(--leaf)]/80">{getPlantScientificName(plant)}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {[plant.category, ...(plant.ailments || [])].filter(Boolean).slice(0, 3).map((tag, index) => (
+                        <span key={`${tag}-${index}`} className="botanical-chip">
+                          {tag}
                         </span>
-                    ))}
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-20">
-          <p className="text-xl text-gray-600 italic">No plants found matching your criteria.</p>
-          <button onClick={() => navigate('/search')} className="mt-4 text-green-600 underline font-bold">
-            View all plants
-          </button>
-        </div>
-      )}
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="botanical-shell p-12 text-center">
+            <p className="text-xl italic text-[var(--muted)]">No plants matched this search.</p>
+            <button onClick={() => navigate('/search')} className="mt-5 text-sm font-bold text-[var(--leaf)] underline">
+              View the full garden
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

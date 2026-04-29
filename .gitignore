@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+Client/.env
+Client/.env.*
+Server/.env
+Server/.env.*
+Client/dist/
+Server/dist/
+.serena/
+opencode.json

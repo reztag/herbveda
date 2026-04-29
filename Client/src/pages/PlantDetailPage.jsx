@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Leaf, MapPin, Sparkles } from 'lucide-react';
+import Accordion from '../components/Accordion';
 import Navbar from '../components/Navbar';
-import Sidebar from '../components/Sidebar';
-import Accordion from '../components/Accordion'; 
-import NurseryMap from '../components/NurseryMap'; 
+import NurseryMap from '../components/NurseryMap';
+import { fetchJson } from '../lib/api';
+import { getPlantFallbackImage, getPlantImage, getPlantScientificName, getPlantSummary } from '../lib/ui-content';
 
 const PlantDetailPage = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [plant, setPlant] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showMap, setShowMap] = useState(false);
@@ -16,15 +19,16 @@ const PlantDetailPage = () => {
     const fetchPlant = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`http://localhost:5000/api/plants/${id}`);
-        const data = await response.json();
+        const data = await fetchJson(`/api/plants/${id}`);
         setPlant(data);
       } catch (error) {
-        console.error("Error fetching herb:", error);
+        console.error('Error fetching herb:', error);
+        setPlant(null);
       } finally {
         setLoading(false);
       }
     };
+
     fetchPlant();
   }, [id]);
 
@@ -38,65 +42,98 @@ const PlantDetailPage = () => {
           });
           setShowMap(true);
         },
-        (error) => alert("Please enable location permissions.")
+        () => alert('Please enable location permissions.')
       );
     }
   };
 
-  if (loading) return <div className="p-20 text-center font-bold text-green-700">Loading Veda Intelligence...</div>;
-  if (!plant) return <div className="p-20 text-center text-red-500">Plant data not found.</div>;
+  if (loading) {
+    return <div className="p-10 text-center font-bold text-[var(--leaf)]">Loading Veda intelligence...</div>;
+  }
+
+  if (!plant) {
+    return <div className="p-10 text-center text-[#aa4538]">Plant data not found.</div>;
+  }
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans">
-      <Navbar />
-      <div className="flex">
-        <main className="flex-grow p-8">
-          <Link to={-1} className="text-green-700 hover:underline mb-8 inline-block font-bold">
-            ← Back to Library
-          </Link>
-          
-          <div className="mb-12">
-            <h1 className="text-6xl font-black text-slate-900 mb-2 tracking-tighter">{plant.name}</h1>
-            <p className="text-2xl text-green-600 italic font-serif opacity-70">
-              {plant.scientificName || plant.SceintificName}
+    <div className="min-h-screen px-5 py-5 md:px-8 md:py-8">
+      <div className="mx-auto max-w-7xl space-y-8">
+        <Navbar />
+
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="inline-flex items-center gap-2 text-sm font-bold text-[var(--leaf)] transition hover:text-[var(--leaf-deep)]"
+        >
+          <ArrowLeft size={16} />
+          Back to library
+        </button>
+
+        <section className="grid gap-8 xl:grid-cols-[1.05fr,0.95fr]">
+          <div className="botanical-shell overflow-hidden">
+            <img
+              src={getPlantImage(plant)}
+              alt={plant.name}
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = getPlantFallbackImage(plant);
+              }}
+              className="h-full min-h-[26rem] w-full object-cover"
+            />
+          </div>
+
+          <div className="space-y-6">
+            <div className="botanical-shell p-8">
+              <div className="flex flex-wrap gap-3">
+                <span className="botanical-chip">
+                  <Leaf size={12} />
+                  {plant.category || 'Herbal'}
+                </span>
+                <span className="botanical-chip">
+                  <Sparkles size={12} />
+                  Plant spotlight
+                </span>
+              </div>
+              <h1 className="botanical-title mt-6 text-5xl text-[var(--ink)] md:text-6xl">{plant.name}</h1>
+              <p className="mt-3 text-lg italic text-[var(--leaf)]/80">{getPlantScientificName(plant)}</p>
+              <p className="mt-5 text-base leading-8 text-[var(--muted)]">{getPlantSummary(plant)}</p>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-[1.6rem] border border-[var(--line)] bg-white/70 p-5">
+                  <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[var(--leaf-deep)]/72">Category</p>
+                  <p className="mt-2 text-lg font-semibold text-[var(--ink)]">{plant.category || 'Botanical'}</p>
+                </div>
+                <div className="rounded-[1.6rem] border border-[var(--line)] bg-white/70 p-5">
+                  <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[var(--leaf-deep)]/72">Family</p>
+                  <p className="mt-2 text-lg font-semibold text-[var(--ink)]">{plant.family || 'Traditional herb family'}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="botanical-shell p-8">
+              <h2 className="botanical-title text-3xl text-[var(--leaf-deep)]">Bring this plant closer</h2>
+              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                Want to see where nearby nurseries might stock this herb? Use your live location and open the map layer below.
+              </p>
+              <button onClick={handleFindNursery} className="botanical-button mt-6">
+                <MapPin size={16} />
+                Find nearby nurseries
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="grid gap-8 xl:grid-cols-[0.9fr,1.1fr]">
+          <div className="botanical-shell p-8">
+            <h2 className="botanical-title text-3xl text-[var(--leaf-deep)]">Medicinal intelligence</h2>
+            <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+              Expand each section for a fuller description, usage notes, and safety context.
             </p>
           </div>
+          <Accordion herbData={plant} />
+        </section>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12">
-            <img 
-              src={plant.imageUrl || 'https://via.placeholder.com/800'} 
-              alt={plant.name}
-              className="w-full h-[450px] object-cover rounded-[2.5rem] shadow-2xl border-4 border-white"
-            />
-            <div className="h-[450px] bg-slate-200 rounded-[2.5rem] flex items-center justify-center border-2 border-dashed border-slate-300">
-               <p className="text-slate-400 font-bold uppercase tracking-widest italic">3D Spatial View</p>
-            </div>
-          </div>
-
-          <div className="bg-white p-10 rounded-[3rem] shadow-xl border border-slate-100 max-w-5xl">
-            <h2 className="text-3xl font-black text-slate-800 mb-8 border-l-8 border-green-500 pl-5 uppercase tracking-tight">
-              Medicinal Intelligence
-            </h2>
-            
-            <Accordion herbData={plant} />
-
-            <div className="mt-12 pt-10 border-t border-slate-100 text-center md:text-left">
-              <button 
-                onClick={handleFindNursery}
-                className="bg-green-600 text-white px-10 py-5 rounded-full font-black text-lg shadow-lg hover:bg-green-700 hover:shadow-green-100 transition-all active:scale-95 uppercase tracking-widest"
-              >
-                📍 FIND {plant.name} NEARBY
-              </button>
-
-              {showMap && userLocation && (
-                <div className="mt-12 animate-in fade-in slide-in-from-bottom-5 duration-700">
-                  <h3 className="text-2xl font-black text-slate-800 mb-6 italic">Nearby Botanical Centers:</h3>
-                  <NurseryMap userLocation={userLocation} />
-                </div>
-              )}
-            </div>
-          </div>
-        </main>
+        {showMap && userLocation ? <NurseryMap userLocation={userLocation} /> : null}
       </div>
     </div>
   );

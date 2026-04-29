@@ -1,3 +1,116 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: #f6efe1;
+    --surface: rgba(255, 251, 244, 0.86);
+    --surface-strong: rgba(255, 251, 244, 0.96);
+    --ink: #203228;
+    --muted: #60715e;
+    --line: rgba(60, 102, 67, 0.12);
+    --leaf: #2f7a45;
+    --leaf-deep: #215933;
+    --leaf-soft: #dceccc;
+    --gold: #e7ba57;
+    --rose: #e79572;
+    --shadow: 0 24px 55px rgba(38, 79, 43, 0.12);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(221, 241, 206, 0.88), transparent 30%),
+      radial-gradient(circle at top right, rgba(255, 220, 177, 0.45), transparent 25%),
+      linear-gradient(180deg, #fbf6ec 0%, #f7efdf 50%, #faf5eb 100%);
+  }
+
+  * {
+    box-sizing: border-box;
+    scrollbar-color: rgba(47, 122, 69, 0.45) transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .botanical-shell {
+    @apply relative overflow-hidden rounded-[2rem] border;
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+  }
+
+  .botanical-card {
+    @apply botanical-shell transition duration-300;
+  }
+
+  .botanical-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 72px rgba(38, 79, 43, 0.18);
+  }
+
+  .botanical-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+
+  .botanical-chip {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em];
+    background: rgba(231, 241, 217, 0.9);
+    color: var(--leaf-deep);
+    border: 1px solid rgba(47, 122, 69, 0.12);
+  }
+
+  .botanical-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition duration-300;
+    background: linear-gradient(135deg, var(--leaf) 0%, var(--leaf-deep) 100%);
+    color: #fffdf7;
+    box-shadow: 0 14px 28px rgba(47, 122, 69, 0.24);
+  }
+
+  .botanical-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(47, 122, 69, 0.3);
+  }
+
+  .botanical-button-muted {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition duration-300;
+    background: rgba(255, 251, 244, 0.92);
+    color: var(--leaf-deep);
+    border: 1px solid var(--line);
+  }
+
+  .botanical-input {
+    @apply w-full rounded-[1.3rem] border px-4 py-3 outline-none transition duration-200;
+    background: rgba(255, 252, 247, 0.98);
+    border-color: rgba(60, 102, 67, 0.18);
+  }
+
+  .botanical-input:focus {
+    border-color: rgba(47, 122, 69, 0.45);
+    box-shadow: 0 0 0 4px rgba(182, 221, 173, 0.35);
+  }
+
+  .botanical-noise {
+    background-image: radial-gradient(circle at 1px 1px, rgba(52, 93, 59, 0.08) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
+}
