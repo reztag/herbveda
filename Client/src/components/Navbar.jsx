@@ -19,8 +19,8 @@ const Navbar = () => {
             <Leaf size={28} className="text-white" />
           </div>
           <div>
-            <div className="botanical-chip !mb-2 !bg-white/14 !text-white !border-white/20">
-              <Sparkles size={12} /> Living herb journal
+            <div className="botanical-chip !mb-2 !bg-white/25 !text-white !border-white/35">
+              <Sparkles size={12} /> Living Herb Journal
             </div>
             <h1 className="botanical-title text-4xl leading-none">HerbVeda</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-white/84">
@@ -28,9 +28,9 @@ const Navbar = () => {
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/78">
-          <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2">Ayurvedic</span>
-          <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2">Curated garden</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="rounded-full border border-white/35 bg-white/25 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white">Ayurvedic</span>
+          <span className="rounded-full border border-white/35 bg-white/25 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white">Curated Garden</span>
         </div>
       </div>
     </nav>

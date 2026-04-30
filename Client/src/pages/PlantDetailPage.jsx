@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Leaf, MapPin, Sparkles } from 'lucide-react';
+import { ArrowLeft, Leaf, MapPin, Sparkles, MessageCircle } from 'lucide-react';
 import Accordion from '../components/Accordion';
 import Navbar from '../components/Navbar';
 import NurseryMap from '../components/NurseryMap';
@@ -14,6 +14,7 @@ const PlantDetailPage = () => {
   const [loading, setLoading] = useState(true);
   const [showMap, setShowMap] = useState(false);
   const [userLocation, setUserLocation] = useState(null);
+  const [askVedaOpen, setAskVedaOpen] = useState(false);
 
   useEffect(() => {
     const fetchPlant = async () => {
@@ -108,6 +109,17 @@ const PlantDetailPage = () => {
                   <p className="mt-2 text-lg font-semibold text-[var(--ink)]">{plant.family || 'Traditional herb family'}</p>
                 </div>
               </div>
+
+              <button 
+                onClick={() => {
+                  localStorage.setItem('herbveda.pendingQuestion', `Tell me more about ${plant.name}`);
+                  window.dispatchEvent(new Event('askVEDA'));
+                }}
+                className="botanical-button w-full mt-4"
+              >
+                <MessageCircle size={16} />
+                Ask more about this plant
+              </button>
             </div>
 
             <div className="botanical-shell p-8">

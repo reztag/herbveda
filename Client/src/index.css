@@ -70,6 +70,9 @@
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 900;
     letter-spacing: -0.03em;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
   }
 
   .botanical-chip {

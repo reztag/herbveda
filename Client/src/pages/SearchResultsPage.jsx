@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search } from 'lucide-react';
+import { ArrowLeft, Search, Sparkles, Loader2 } from 'lucide-react';
 import { fetchJson } from '../lib/api';
 import { getPlantFallbackImage, getPlantImage, getPlantScientificName } from '../lib/ui-content';
 
 const SearchResultsPage = () => {
   const [plants, setPlants] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [aiThinking, setAiThinking] = useState(false);
+  const [aiHint, setAiHint] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -17,13 +19,57 @@ const SearchResultsPage = () => {
   useEffect(() => {
     const fetchPlants = async () => {
       setLoading(true);
+      setAiHint('');
+      setAiThinking(false);
       try {
-        const path = query ? `/api/plants/search?query=${encodeURIComponent(query)}` : '/api/plants';
-        const data = await fetchJson(path);
-        setPlants(Array.isArray(data) ? data : []);
+        const selectedModel = localStorage.getItem('herbveda.model') || 'gemini';
+        const geminiKey = localStorage.getItem('herbveda.geminiKey') || '';
+        const ollamaModel = localStorage.getItem('herbveda.ollamaModel') || '';
+
+        // Try AI search first (only for non-empty queries)
+        if (query && selectedModel !== 'guest') {
+          setAiThinking(true);
+          try {
+            const aiData = await fetchJson('/api/ai-search', {
+              method: 'POST',
+              body: JSON.stringify({
+                query: query,
+                model: selectedModel,
+                geminiApiKey: geminiKey,
+                ollamaModel: ollamaModel
+              })
+            });
+            setAiThinking(false);
+            if (aiData.results && aiData.results.length > 0) {
+              setPlants(aiData.results);
+              setAiHint(aiData.aiHint ? `${aiData.aiHint}` : 'AI-recommended for you');
+            }
+          } catch (e) {
+            setAiThinking(false);
+          }
+        }
+
+        // Fallback to regular search if no AI results
+        if (plants.length === 0 && query) {
+          const path = `/api/plants/search?query=${encodeURIComponent(query)}`;
+          const data = await fetchJson(path);
+          setPlants(Array.isArray(data) ? data : []);
+        }
+        
+        // If still no results, get all plants
+        if (plants.length === 0) {
+          const data = await fetchJson('/api/plants');
+          setPlants(Array.isArray(data) ? data : []);
+        }
       } catch (error) {
         console.error('Error fetching plants:', error);
-        setPlants([]);
+        try {
+          const path = query ? `/api/plants/search?query=${encodeURIComponent(query)}` : '/api/plants';
+          const data = await fetchJson(path);
+          setPlants(Array.isArray(data) ? data : []);
+        } catch (fallbackError) {
+          setPlants([]);
+        }
       } finally {
         setLoading(false);
       }
@@ -50,13 +96,29 @@ const SearchResultsPage = () => {
           </button>
 
           <div className="mt-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div>
+            <div className="min-w-0">
               <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[var(--leaf-deep)]/70">Garden search</p>
-              <h1 className="botanical-title mt-3 text-5xl text-[var(--ink)]">
+              <h1 className="botanical-title mt-3 text-5xl text-[var(--ink)] break-word">
                 {query ? `Results for "${query}"` : 'All Plants'}
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-8 text-[var(--muted)]">
-                Search by ailment, mood, culinary use, symptom phrases, or plain-language questions. Gemini-backed term expansion now helps match more natural searches.
+                {aiThinking ? (
+                  <span className="flex items-center gap-2">
+                    <Loader2 size={14} className="animate-spin text-[var(--leaf)]" />
+                    AI is thinking...
+                  </span>
+                ) : aiHint ? (
+<span className="flex flex-wrap items-center gap-2">
+                      <Sparkles size={14} className="text-[var(--gold)]" />
+                      <span className="font-semibold text-[var(--leaf-deep)]">Here's what AI recommended for you:</span>
+                      <span className="break-words">{aiHint}</span>
+                    </span>
+                ) : (
+                  <>
+                    Search by ailment, mood, culinary use, symptom phrases, or plain-language questions. 
+                    <span className="text-[var(--leaf)] font-semibold">AI search</span> automatically matches symptoms and nicknames.
+                  </>
+                )}
               </p>
             </div>
 

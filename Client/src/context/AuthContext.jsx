@@ -18,9 +18,19 @@ export function AuthProvider({ children }) {
       }
       setUser(currentUser);
       setLoading(false);
+    }, (error) => {
+      console.error('Auth error:', error);
+      setLoading(false);
     });
 
-    return () => unsubscribe();
+    const timeout = setTimeout(() => {
+      setLoading(false);
+    }, 5000);
+
+    return () => {
+      unsubscribe();
+      clearTimeout(timeout);
+    };
   }, []);
 
   const value = useMemo(

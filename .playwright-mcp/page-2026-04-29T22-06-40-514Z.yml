@@ -1,0 +1,8 @@
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - paragraph [ref=e6]: Checking your credentials
+    - heading "Opening the garden gate" [level=2] [ref=e7]
+    - paragraph [ref=e8]: HerbVeda is confirming your session before loading the library.
+  - button "AskVeda" [ref=e10] [cursor=pointer]:
+    - img [ref=e11]
+    - generic [ref=e14]: AskVeda

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { History, Leaf, Plus, SendHorizontal, Sparkles, X } from 'lucide-react';
+import { History, Leaf, Plus, SendHorizontal, Sparkles, Square, X } from 'lucide-react';
 import { useAuthState } from '../context/AuthContext';
 import { fetchJson } from '../lib/api';
 import {
@@ -14,6 +14,24 @@ const INTRO_MESSAGE = createMessage({
   text: 'Namaste. AskVeda is here for herb questions, plant rituals, and quick wellness guidance.',
   sender: 'bot',
 });
+
+// Rich text parser for bold, italics, underline
+const parseRichText = (text) => {
+  if (!text) return null;
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|__[^_]+__|[^_*]+)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*')) {
+      return <em key={i}>{part.slice(1, -1)}</em>;
+    }
+    if (part.startsWith('__') && part.endsWith('__')) {
+      return <u key={i}>{part.slice(2, -2)}</u>;
+    }
+    return part;
+  });
+};
 
 const AskVedaChat = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -30,6 +48,40 @@ const AskVedaChat = () => {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
+
+  // Check for pending question (from plant detail page)
+  // Run on mount to pick up any pending question immediately
+  useEffect(() => {
+    const pendingQuestion = localStorage.getItem('herbveda.pendingQuestion');
+    if (!pendingQuestion) return;
+    
+    localStorage.removeItem('herbveda.pendingQuestion');
+    setIsOpen(true);
+    setInput(pendingQuestion);
+    
+    setTimeout(() => {
+      const form = document?.querySelector('form');
+      if (form) form.requestSubmit();
+    }, 500);
+  }, []);
+
+  // Listen for the askVEDA event from plant detail page
+  useEffect(() => {
+    const handleAskVeda = () => {
+      const question = localStorage.getItem('herbveda.pendingQuestion') || `Tell me more about this plant`;
+      localStorage.removeItem('herbveda.pendingQuestion');
+      setIsOpen(true);
+      setInput(question);
+      
+      setTimeout(() => {
+        const form = document?.querySelector('form');
+        if (form) form.requestSubmit();
+      }, 300);
+    };
+    
+    window.addEventListener('askVEDA', handleAskVeda);
+    return () => window.removeEventListener('askVEDA', handleAskVeda);
+  }, []);
 
   useEffect(() => {
     if (!canPersistHistory) {
@@ -81,6 +133,14 @@ const AskVedaChat = () => {
     setShowHistory(false);
   };
 
+  const stopProcessing = () => {
+    setIsLoading(false);
+    setMessages((prev) => [
+      ...prev,
+      createMessage({ text: 'Conversation stopped.', sender: 'bot' })
+    ]);
+  };
+
   const openSession = (session) => {
     setMessages(session.messages || [INTRO_MESSAGE]);
     setActiveSessionId(session.id);
@@ -96,10 +156,19 @@ const AskVedaChat = () => {
     setInput('');
     setIsLoading(true);
 
+    const selectedModel = localStorage.getItem('herbveda.model') || 'gemini';
+    const geminiKey = localStorage.getItem('herbveda.geminiKey') || '';
+    const ollamaModel = localStorage.getItem('herbveda.ollamaModel') || '';
+
     try {
       const data = await fetchJson('/api/askveda', {
         method: 'POST',
-        body: JSON.stringify({ question: userMessage.text }),
+        body: JSON.stringify({ 
+          question: userMessage.text,
+          model: selectedModel,
+          geminiApiKey: geminiKey,
+          ollamaModel: ollamaModel
+        }),
       });
 
       setMessages((prev) => [...prev, createMessage({ text: data.answer, sender: 'bot' })]);
@@ -141,17 +210,27 @@ const AskVedaChat = () => {
                     <History size={18} />
                   </button>
                 ) : null}
-                <button
-                  onClick={resetConversation}
-                  className="rounded-full bg-white/10 p-2 transition hover:bg-white/20"
-                  title="New chat"
-                >
-                  <Plus size={18} />
-                </button>
-                <button onClick={() => setIsOpen(false)} className="rounded-full bg-white/10 p-2 transition hover:bg-white/20">
-                  <X size={18} />
-                </button>
-              </div>
+<button
+                    onClick={resetConversation}
+                    className="rounded-full bg-white/10 p-2 transition hover:bg-white/20"
+                    title="New chat"
+                  >
+                    <Plus size={18} />
+                  </button>
+                  {isLoading ? (
+                    <button
+                      onClick={stopProcessing}
+                      className="rounded-full bg-[#aa4538]/20 p-2 transition hover:bg-[#aa4538]/30"
+                      title="Stop"
+                    >
+                      <X size={18} />
+                    </button>
+                  ) : (
+                    <button onClick={() => setIsOpen(false)} className="rounded-full bg-white/10 p-2 transition hover:bg-white/20">
+                      <X size={18} />
+                    </button>
+                  )}
+                </div>
             </div>
           </div>
 
@@ -198,7 +277,7 @@ const AskVedaChat = () => {
                       : 'rounded-bl-md border border-[rgba(47,122,69,0.1)] bg-white/96 text-[var(--ink)]'
                   }`}
                 >
-                  {msg.text}
+                  {parseRichText(msg.text)}
                 </div>
               </div>
             ))}
@@ -222,10 +301,17 @@ const AskVedaChat = () => {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about a herb, ailment, or ritual..."
               className="botanical-input flex-1 !rounded-full !py-2.5 text-sm"
+              disabled={isLoading}
             />
-            <button type="submit" disabled={isLoading} className="botanical-button h-11 w-11 shrink-0 !rounded-full !px-0 !py-0 disabled:opacity-50">
-              <SendHorizontal size={16} />
-            </button>
+            {isLoading ? (
+              <button type="button" onClick={stopProcessing} className="botanical-button h-11 w-11 shrink-0 !rounded-full !px-0 !py-0 !bg-red-500 hover:!bg-red-600">
+                <Square size={16} />
+              </button>
+            ) : (
+              <button type="submit" disabled={isLoading || !input.trim()} className="botanical-button h-11 w-11 shrink-0 !rounded-full !px-0 !py-0 disabled:opacity-50">
+                <SendHorizontal size={16} />
+              </button>
+            )}
           </form>
         </div>
       ) : null}

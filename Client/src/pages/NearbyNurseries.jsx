@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+import NurseryModal from '../components/NurseryModal';
 
 let DefaultIcon = L.icon({
   iconUrl: markerIcon,
@@ -28,6 +29,7 @@ const NearbyNurseries = () => {
   const [nurseries, setNurseries] = useState([]);
   const [loading, setLoading] = useState(false);
   const [userLoc, setUserLoc] = useState({ lat: 28.4744, lon: 77.504 });
+  const [selectedNursery, setSelectedNursery] = useState(null);
 
   const localFallback = [
     { id: 'f1', name: 'Jonas Nursery Horticulture', address: 'Alpha 2, Greater Noida', rating: '4.8', city: 'GREATER NOIDA', lat: 28.4712, lng: 77.509 },
@@ -36,26 +38,21 @@ const NearbyNurseries = () => {
     { id: 'f4', name: 'Shubham Herbal Garden', address: 'Delta 3, Greater Noida', rating: '4.3', city: 'GREATER NOIDA', lat: 28.475, lng: 77.501 },
   ];
 
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+
+  // Use local fallback on mount
+  useEffect(() => {
+    setNurseries(localFallback);
+  }, []);
+
   const fetchNurseries = async (lat, lon) => {
     setLoading(true);
     try {
-      const API_KEY = '6lmDGyyfdEnJwQERRLL76Yap2CPSi5lo';
-      const url = `https://api.tomtom.com/search/2/search/plant%20nursery.json?key=${API_KEY}&lat=${lat}&lon=${lon}&radius=15000&categorySet=9376007&limit=15`;
-
-      const response = await fetch(url);
+      const response = await fetch(`${API_BASE_URL}/api/nurseries?lat=${lat}&lon=${lon}`);
       const data = await response.json();
 
-      if (data.results && data.results.length > 0) {
-        const liveData = data.results.map((item) => ({
-          id: item.id,
-          name: item.poi.name,
-          address: item.address.freeformAddress,
-          rating: (Math.random() * (4.9 - 4.1) + 4.1).toFixed(1),
-          city: item.address.municipality?.toUpperCase() || 'LOCAL AREA',
-          lat: item.position.lat,
-          lng: item.position.lon,
-        }));
-        setNurseries(liveData);
+      if (data && data.length > 0) {
+        setNurseries(data);
       } else {
         setNurseries(localFallback);
       }
@@ -118,7 +115,7 @@ const NearbyNurseries = () => {
                 </div>
               ) : (
                 nurseries.map((nursery) => (
-                  <div key={nursery.id} className="botanical-card p-5">
+                  <div key={nursery.id} className="botanical-card p-5 cursor-pointer" onClick={() => setSelectedNursery(nursery)}>
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="botanical-chip">
@@ -134,7 +131,7 @@ const NearbyNurseries = () => {
                       </div>
                     </div>
                     <div className="mt-5 flex items-center justify-between border-t border-[var(--line)] pt-4 text-[11px] font-black uppercase tracking-[0.18em] text-[var(--muted)]">
-                      <span>Garden center</span>
+                      <span>View more details</span>
                       <ChevronRight size={16} className="text-[var(--leaf)]" />
                     </div>
                   </div>
@@ -143,7 +140,7 @@ const NearbyNurseries = () => {
             </div>
           </div>
 
-          <div className="botanical-shell overflow-hidden">
+<div className="botanical-shell overflow-hidden">
             <div className="h-[720px] overflow-hidden rounded-[2rem]">
               <MapContainer center={[userLoc.lat, userLoc.lon]} zoom={13} style={{ height: '100%', width: '100%' }}>
                 <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
@@ -175,6 +172,8 @@ const NearbyNurseries = () => {
           </div>
         </section>
       </div>
+
+      <NurseryModal nursery={selectedNursery} isOpen={!!selectedNursery} onClose={() => setSelectedNursery(null)} />
     </div>
   );
 };

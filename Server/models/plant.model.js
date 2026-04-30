@@ -5,7 +5,6 @@ const plantSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    // Note: I fixed the typo from "SceintificName" to "scientificName"
     scientificName: {
         type: String,
         required: true
@@ -17,7 +16,6 @@ const plantSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    // NEW FIELDS FOR THE ACCORDION
     howToUse: {
         type: String,
         default: "Information coming soon."

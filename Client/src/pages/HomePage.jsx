@@ -76,7 +76,7 @@ const HomePage = () => {
           </div>
         </section>
 
-        <section className="grid gap-8 lg:grid-cols-[0.9fr,1.1fr]">
+        <section className="grid gap-8 lg:grid-cols-[0.6fr,1.4fr]">
           <div className="botanical-shell p-7">
             <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[var(--leaf-deep)]/70">What changed</p>
             <h2 className="botanical-title mt-3 text-3xl text-[var(--leaf-deep)]">A brighter, more whimsical garden surface</h2>

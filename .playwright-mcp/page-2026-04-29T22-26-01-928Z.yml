@@ -1,0 +1,1260 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - complementary [ref=e15]:
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - paragraph [ref=e19]: Garden Menu
+          - paragraph [ref=e20]: Cheerful routes for herbs, maps, and scans.
+        - button [ref=e21] [cursor=pointer]:
+          - img [ref=e22]
+      - generic [ref=e24]:
+        - link "Garden Home" [ref=e25] [cursor=pointer]:
+          - /url: /
+          - img [ref=e26]
+          - generic [ref=e29]: Garden Home
+        - link "Find a Plant" [ref=e30] [cursor=pointer]:
+          - /url: /search
+          - img [ref=e31]
+          - generic [ref=e34]: Find a Plant
+        - link "AI Identifier live" [ref=e35] [cursor=pointer]:
+          - /url: /identify
+          - img [ref=e36]
+          - generic [ref=e43]:
+            - generic [ref=e44]: AI Identifier
+            - generic [ref=e45]: live
+        - link "Nearby Nursery" [ref=e46] [cursor=pointer]:
+          - /url: /nearby-nurseries
+          - img [ref=e47]
+          - generic [ref=e50]: Nearby Nursery
+        - generic [ref=e51]:
+          - button "Categories" [ref=e52] [cursor=pointer]:
+            - img [ref=e53]
+            - generic [ref=e56]: Categories
+            - img [ref=e57]
+          - generic [ref=e59]:
+            - link "Culinary" [ref=e60] [cursor=pointer]:
+              - /url: /category/Culinary
+            - link "Medicinal" [ref=e61] [cursor=pointer]:
+              - /url: /category/Medicinal
+            - link "Aromatic" [ref=e62] [cursor=pointer]:
+              - /url: /category/Aromatic
+        - generic [ref=e63]:
+          - generic [ref=e64]:
+            - img [ref=e65]
+            - paragraph [ref=e68]: Today's trail
+          - paragraph [ref=e69]: Start with a plant search, compare categories, then hop into the nursery map if you want to bring one home.
+      - generic [ref=e70]:
+        - generic [ref=e71]:
+          - img [ref=e72]
+          - text: Guest session
+        - button "Settings" [ref=e75] [cursor=pointer]:
+          - img [ref=e76]
+          - generic [ref=e79]: Settings
+        - button "Exit guest mode" [ref=e80] [cursor=pointer]:
+          - img [ref=e81]
+          - generic [ref=e84]: Exit guest mode
+    - main [ref=e85]:
+      - generic [ref=e87]:
+        - generic [ref=e88]:
+          - button "Back" [ref=e89] [cursor=pointer]:
+            - img [ref=e90]
+            - text: Back
+          - generic [ref=e92]:
+            - generic [ref=e93]:
+              - paragraph [ref=e94]: Garden search
+              - heading "All Plants" [level=1] [ref=e95]
+              - paragraph [ref=e96]: Search by ailment, mood, culinary use, symptom phrases, or plain-language questions.AI search automatically matches symptoms and nicknames.
+            - generic [ref=e97]:
+              - 'textbox "Try: what helps with cough, stress tea, herbs for skin..." [ref=e98]'
+              - button "Search" [active] [ref=e99] [cursor=pointer]:
+                - img [ref=e100]
+                - text: Search
+        - generic [ref=e103]:
+          - link "Indian Borage Indian Borage Plectranthus amboinicus Medicinal" [ref=e104] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c79
+            - generic [ref=e105]:
+              - img "Indian Borage" [ref=e107]
+              - generic [ref=e109]:
+                - heading "Indian Borage" [level=3] [ref=e110]
+                - paragraph [ref=e111]: Plectranthus amboinicus
+                - generic [ref=e113]: Medicinal
+          - link "Oregano Oregano Origanum vulgare Culinary antibacterial antifungal" [ref=e114] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c80
+            - generic [ref=e115]:
+              - img "Oregano" [ref=e117]
+              - generic [ref=e119]:
+                - heading "Oregano" [level=3] [ref=e120]
+                - paragraph [ref=e121]: Origanum vulgare
+                - generic [ref=e122]:
+                  - generic [ref=e123]: Culinary
+                  - generic [ref=e124]: antibacterial
+                  - generic [ref=e125]: antifungal
+          - link "Chamomile Chamomile Matricaria recutita Medicinal insomnia anxiety" [ref=e126] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c84
+            - generic [ref=e127]:
+              - img "Chamomile" [ref=e129]
+              - generic [ref=e131]:
+                - heading "Chamomile" [level=3] [ref=e132]
+                - paragraph [ref=e133]: Matricaria recutita
+                - generic [ref=e134]:
+                  - generic [ref=e135]: Medicinal
+                  - generic [ref=e136]: insomnia
+                  - generic [ref=e137]: anxiety
+          - link "Garlic Garlic Allium sativum Culinary high blood pressure cholesterol" [ref=e138] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c86
+            - generic [ref=e139]:
+              - img "Garlic" [ref=e141]
+              - generic [ref=e143]:
+                - heading "Garlic" [level=3] [ref=e144]
+                - paragraph [ref=e145]: Allium sativum
+                - generic [ref=e146]:
+                  - generic [ref=e147]: Culinary
+                  - generic [ref=e148]: high blood pressure
+                  - generic [ref=e149]: cholesterol
+          - link "Onion Onion Allium cepa Culinary inflammation heart health" [ref=e150] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c87
+            - generic [ref=e151]:
+              - img "Onion" [ref=e153]
+              - generic [ref=e155]:
+                - heading "Onion" [level=3] [ref=e156]
+                - paragraph [ref=e157]: Allium cepa
+                - generic [ref=e158]:
+                  - generic [ref=e159]: Culinary
+                  - generic [ref=e160]: inflammation
+                  - generic [ref=e161]: heart health
+          - link "Clove Clove Syzygium aromaticum Culinary toothache dental pain" [ref=e162] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c8c
+            - generic [ref=e163]:
+              - img "Clove" [ref=e165]
+              - generic [ref=e167]:
+                - heading "Clove" [level=3] [ref=e168]
+                - paragraph [ref=e169]: Syzygium aromaticum
+                - generic [ref=e170]:
+                  - generic [ref=e171]: Culinary
+                  - generic [ref=e172]: toothache
+                  - generic [ref=e173]: dental pain
+          - link "Rose Rose Rosa damascena Aromatic skin care stress" [ref=e174] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c91
+            - generic [ref=e175]:
+              - img "Rose" [ref=e177]
+              - generic [ref=e179]:
+                - heading "Rose" [level=3] [ref=e180]
+                - paragraph [ref=e181]: Rosa damascena
+                - generic [ref=e182]:
+                  - generic [ref=e183]: Aromatic
+                  - generic [ref=e184]: skin care
+                  - generic [ref=e185]: stress
+          - link "Lemon Balm Lemon Balm Melissa officinalis Aromatic anxiety stress" [ref=e186] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c94
+            - generic [ref=e187]:
+              - img "Lemon Balm" [ref=e189]
+              - generic [ref=e191]:
+                - heading "Lemon Balm" [level=3] [ref=e192]
+                - paragraph [ref=e193]: Melissa officinalis
+                - generic [ref=e194]:
+                  - generic [ref=e195]: Aromatic
+                  - generic [ref=e196]: anxiety
+                  - generic [ref=e197]: stress
+          - link "Guggul Guggul Commiphora wightii Medicinal cholesterol arthritis" [ref=e198] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c96
+            - generic [ref=e199]:
+              - img "Guggul" [ref=e201]
+              - generic [ref=e203]:
+                - heading "Guggul" [level=3] [ref=e204]
+                - paragraph [ref=e205]: Commiphora wightii
+                - generic [ref=e206]:
+                  - generic [ref=e207]: Medicinal
+                  - generic [ref=e208]: cholesterol
+                  - generic [ref=e209]: arthritis
+          - link "Haritaki Haritaki Terminalia chebula Medicinal constipation detox" [ref=e210] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c97
+            - generic [ref=e211]:
+              - img "Haritaki" [ref=e213]
+              - generic [ref=e215]:
+                - heading "Haritaki" [level=3] [ref=e216]
+                - paragraph [ref=e217]: Terminalia chebula
+                - generic [ref=e218]:
+                  - generic [ref=e219]: Medicinal
+                  - generic [ref=e220]: constipation
+                  - generic [ref=e221]: detox
+          - link "Parsley Parsley Petroselinum crispum Culinary diuretic kidney health" [ref=e222] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c9a
+            - generic [ref=e223]:
+              - img "Parsley" [ref=e225]
+              - generic [ref=e227]:
+                - heading "Parsley" [level=3] [ref=e228]
+                - paragraph [ref=e229]: Petroselinum crispum
+                - generic [ref=e230]:
+                  - generic [ref=e231]: Culinary
+                  - generic [ref=e232]: diuretic
+                  - generic [ref=e233]: kidney health
+          - link "Milk Thistle Milk Thistle Silybum marianum Medicinal liver health detox" [ref=e234] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca0
+            - generic [ref=e235]:
+              - img "Milk Thistle" [ref=e237]
+              - generic [ref=e239]:
+                - heading "Milk Thistle" [level=3] [ref=e240]
+                - paragraph [ref=e241]: Silybum marianum
+                - generic [ref=e242]:
+                  - generic [ref=e243]: Medicinal
+                  - generic [ref=e244]: liver health
+                  - generic [ref=e245]: detox
+          - link "St. John's Wort St. John's Wort Hypericum perforatum Medicinal depression anxiety" [ref=e246] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca3
+            - generic [ref=e247]:
+              - img "St. John's Wort" [ref=e249]
+              - generic [ref=e251]:
+                - heading "St. John's Wort" [level=3] [ref=e252]
+                - paragraph [ref=e253]: Hypericum perforatum
+                - generic [ref=e254]:
+                  - generic [ref=e255]: Medicinal
+                  - generic [ref=e256]: depression
+                  - generic [ref=e257]: anxiety
+          - link "Saffron Saffron Crocus sativus Culinary depression mood" [ref=e258] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca5
+            - generic [ref=e259]:
+              - img "Saffron" [ref=e261]
+              - generic [ref=e263]:
+                - heading "Saffron" [level=3] [ref=e264]
+                - paragraph [ref=e265]: Crocus sativus
+                - generic [ref=e266]:
+                  - generic [ref=e267]: Culinary
+                  - generic [ref=e268]: depression
+                  - generic [ref=e269]: mood
+          - link "Anise Anise Pimpinella anisum Culinary digestion gas" [ref=e270] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca9
+            - generic [ref=e271]:
+              - img "Anise" [ref=e273]
+              - generic [ref=e275]:
+                - heading "Anise" [level=3] [ref=e276]
+                - paragraph [ref=e277]: Pimpinella anisum
+                - generic [ref=e278]:
+                  - generic [ref=e279]: Culinary
+                  - generic [ref=e280]: digestion
+                  - generic [ref=e281]: gas
+          - link "Plantain Plantain Plantago major Medicinal insect bites stings" [ref=e282] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cac
+            - generic [ref=e283]:
+              - img "Plantain" [ref=e285]
+              - generic [ref=e287]:
+                - heading "Plantain" [level=3] [ref=e288]
+                - paragraph [ref=e289]: Plantago major
+                - generic [ref=e290]:
+                  - generic [ref=e291]: Medicinal
+                  - generic [ref=e292]: insect bites
+                  - generic [ref=e293]: stings
+          - link "Dandelion Dandelion Taraxacum officinale Medicinal liver detox diuretic" [ref=e294] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589caf
+            - generic [ref=e295]:
+              - img "Dandelion" [ref=e297]
+              - generic [ref=e299]:
+                - heading "Dandelion" [level=3] [ref=e300]
+                - paragraph [ref=e301]: Taraxacum officinale
+                - generic [ref=e302]:
+                  - generic [ref=e303]: Medicinal
+                  - generic [ref=e304]: liver detox
+                  - generic [ref=e305]: diuretic
+          - link "Coriander Seed Coriander Seed Coriandrum sativum Culinary digestion blood sugar" [ref=e306] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cba
+            - generic [ref=e307]:
+              - img "Coriander Seed" [ref=e309]
+              - generic [ref=e311]:
+                - heading "Coriander Seed" [level=3] [ref=e312]
+                - paragraph [ref=e313]: Coriandrum sativum
+                - generic [ref=e314]:
+                  - generic [ref=e315]: Culinary
+                  - generic [ref=e316]: digestion
+                  - generic [ref=e317]: blood sugar
+          - link "Asafoetida (Hing) Asafoetida (Hing) Ferula assa-foetida Culinary gas bloating" [ref=e318] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cbc
+            - generic [ref=e319]:
+              - img "Asafoetida (Hing)" [ref=e321]
+              - generic [ref=e323]:
+                - heading "Asafoetida (Hing)" [level=3] [ref=e324]
+                - paragraph [ref=e325]: Ferula assa-foetida
+                - generic [ref=e326]:
+                  - generic [ref=e327]: Culinary
+                  - generic [ref=e328]: gas
+                  - generic [ref=e329]: bloating
+          - link "Punarnava Punarnava Boerhavia diffusa Medicinal kidney health diuretic" [ref=e330] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc3
+            - generic [ref=e331]:
+              - img "Punarnava" [ref=e333]
+              - generic [ref=e335]:
+                - heading "Punarnava" [level=3] [ref=e336]
+                - paragraph [ref=e337]: Boerhavia diffusa
+                - generic [ref=e338]:
+                  - generic [ref=e339]: Medicinal
+                  - generic [ref=e340]: kidney health
+                  - generic [ref=e341]: diuretic
+          - link "Manjistha Manjistha Rubia cordifolia Medicinal blood purifier skin health" [ref=e342] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc5
+            - generic [ref=e343]:
+              - img "Manjistha" [ref=e345]
+              - generic [ref=e347]:
+                - heading "Manjistha" [level=3] [ref=e348]
+                - paragraph [ref=e349]: Rubia cordifolia
+                - generic [ref=e350]:
+                  - generic [ref=e351]: Medicinal
+                  - generic [ref=e352]: blood purifier
+                  - generic [ref=e353]: skin health
+          - link "Bhringraj Bhringraj Eclipta prostrata Medicinal hair growth hair loss" [ref=e354] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc7
+            - generic [ref=e355]:
+              - img "Bhringraj" [ref=e357]
+              - generic [ref=e359]:
+                - heading "Bhringraj" [level=3] [ref=e360]
+                - paragraph [ref=e361]: Eclipta prostrata
+                - generic [ref=e362]:
+                  - generic [ref=e363]: Medicinal
+                  - generic [ref=e364]: hair growth
+                  - generic [ref=e365]: hair loss
+          - link "Kalmegh Kalmegh Andrographis paniculata Medicinal immunity fever" [ref=e366] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc8
+            - generic [ref=e367]:
+              - img "Kalmegh" [ref=e369]
+              - generic [ref=e371]:
+                - heading "Kalmegh" [level=3] [ref=e372]
+                - paragraph [ref=e373]: Andrographis paniculata
+                - generic [ref=e374]:
+                  - generic [ref=e375]: Medicinal
+                  - generic [ref=e376]: immunity
+                  - generic [ref=e377]: fever
+          - link "Vidanga Vidanga Embelia ribes Medicinal intestinal worms parasites" [ref=e378] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ccc
+            - generic [ref=e379]:
+              - img "Vidanga" [ref=e381]
+              - generic [ref=e383]:
+                - heading "Vidanga" [level=3] [ref=e384]
+                - paragraph [ref=e385]: Embelia ribes
+                - generic [ref=e386]:
+                  - generic [ref=e387]: Medicinal
+                  - generic [ref=e388]: intestinal worms
+                  - generic [ref=e389]: parasites
+          - link "Ajmoda Ajmoda Apium graveolens Culinary joint pain arthritis" [ref=e390] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd0
+            - generic [ref=e391]:
+              - img "Ajmoda" [ref=e393]
+              - generic [ref=e395]:
+                - heading "Ajmoda" [level=3] [ref=e396]
+                - paragraph [ref=e397]: Apium graveolens
+                - generic [ref=e398]:
+                  - generic [ref=e399]: Culinary
+                  - generic [ref=e400]: joint pain
+                  - generic [ref=e401]: arthritis
+          - link "Mace Mace Myristica fragrans Culinary digestion nausea" [ref=e402] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd1
+            - generic [ref=e403]:
+              - img "Mace" [ref=e405]
+              - generic [ref=e407]:
+                - heading "Mace" [level=3] [ref=e408]
+                - paragraph [ref=e409]: Myristica fragrans
+                - generic [ref=e410]:
+                  - generic [ref=e411]: Culinary
+                  - generic [ref=e412]: digestion
+                  - generic [ref=e413]: nausea
+          - link "Hyssop Hyssop Hyssopus officinalis Medicinal cough congestion" [ref=e414] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd8
+            - generic [ref=e415]:
+              - img "Hyssop" [ref=e417]
+              - generic [ref=e419]:
+                - heading "Hyssop" [level=3] [ref=e420]
+                - paragraph [ref=e421]: Hyssopus officinalis
+                - generic [ref=e422]:
+                  - generic [ref=e423]: Medicinal
+                  - generic [ref=e424]: cough
+                  - generic [ref=e425]: congestion
+          - link "Mint Mint Mentha spicata Culinary indigestion nausea" [ref=e426] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c72
+            - generic [ref=e427]:
+              - img "Mint" [ref=e429]
+              - generic [ref=e431]:
+                - heading "Mint" [level=3] [ref=e432]
+                - paragraph [ref=e433]: Mentha spicata
+                - generic [ref=e434]:
+                  - generic [ref=e435]: Culinary
+                  - generic [ref=e436]: indigestion
+                  - generic [ref=e437]: nausea
+          - link "Lemongrass Lemongrass Lemongrass Aromatic anxiety digestion" [ref=e438] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c73
+            - generic [ref=e439]:
+              - img "Lemongrass" [ref=e441]
+              - generic [ref=e443]:
+                - heading "Lemongrass" [level=3] [ref=e444]
+                - paragraph [ref=e445]: Lemongrass
+                - generic [ref=e446]:
+                  - generic [ref=e447]: Aromatic
+                  - generic [ref=e448]: anxiety
+                  - generic [ref=e449]: digestion
+          - link "Gotu Kola Gotu Kola Centella asiatica Medicinal memory brain function" [ref=e450] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c7a
+            - generic [ref=e451]:
+              - img "Gotu Kola" [ref=e453]
+              - generic [ref=e455]:
+                - heading "Gotu Kola" [level=3] [ref=e456]
+                - paragraph [ref=e457]: Centella asiatica
+                - generic [ref=e458]:
+                  - generic [ref=e459]: Medicinal
+                  - generic [ref=e460]: memory
+                  - generic [ref=e461]: brain function
+          - link "Neem Neem Azadirachta indica Medicinal skin disease acne" [ref=e462] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c7b
+            - generic [ref=e463]:
+              - img "Neem" [ref=e465]
+              - generic [ref=e467]:
+                - heading "Neem" [level=3] [ref=e468]
+                - paragraph [ref=e469]: Azadirachta indica
+                - generic [ref=e470]:
+                  - generic [ref=e471]: Medicinal
+                  - generic [ref=e472]: skin disease
+                  - generic [ref=e473]: acne
+          - link "Brahmi Brahmi Bacopa monnieri Medicinal memory anxiety" [ref=e474] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c7d
+            - generic [ref=e475]:
+              - img "Brahmi" [ref=e477]
+              - generic [ref=e479]:
+                - heading "Brahmi" [level=3] [ref=e480]
+                - paragraph [ref=e481]: Bacopa monnieri
+                - generic [ref=e482]:
+                  - generic [ref=e483]: Medicinal
+                  - generic [ref=e484]: memory
+                  - generic [ref=e485]: anxiety
+          - link "Fenugreek Fenugreek Trigonella foenum-graecum Culinary diabetes blood sugar" [ref=e486] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c88
+            - generic [ref=e487]:
+              - img "Fenugreek" [ref=e489]
+              - generic [ref=e491]:
+                - heading "Fenugreek" [level=3] [ref=e492]
+                - paragraph [ref=e493]: Trigonella foenum-graecum
+                - generic [ref=e494]:
+                  - generic [ref=e495]: Culinary
+                  - generic [ref=e496]: diabetes
+                  - generic [ref=e497]: blood sugar
+          - link "Jasmine Jasmine Jasminum officinale Aromatic stress anxiety" [ref=e498] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c92
+            - generic [ref=e499]:
+              - img "Jasmine" [ref=e501]
+              - generic [ref=e503]:
+                - heading "Jasmine" [level=3] [ref=e504]
+                - paragraph [ref=e505]: Jasminum officinale
+                - generic [ref=e506]:
+                  - generic [ref=e507]: Aromatic
+                  - generic [ref=e508]: stress
+                  - generic [ref=e509]: anxiety
+          - link "Licorice Root Licorice Root Glycyrrhiza glabra Medicinal sore throat cough" [ref=e510] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c95
+            - generic [ref=e511]:
+              - img "Licorice Root" [ref=e513]
+              - generic [ref=e515]:
+                - heading "Licorice Root" [level=3] [ref=e516]
+                - paragraph [ref=e517]: Glycyrrhiza glabra
+                - generic [ref=e518]:
+                  - generic [ref=e519]: Medicinal
+                  - generic [ref=e520]: sore throat
+                  - generic [ref=e521]: cough
+          - link "Calendula Calendula Calendula officinalis Medicinal skin health wounds" [ref=e522] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca4
+            - generic [ref=e523]:
+              - img "Calendula" [ref=e525]
+              - generic [ref=e527]:
+                - heading "Calendula" [level=3] [ref=e528]
+                - paragraph [ref=e529]: Calendula officinalis
+                - generic [ref=e530]:
+                  - generic [ref=e531]: Medicinal
+                  - generic [ref=e532]: skin health
+                  - generic [ref=e533]: wounds
+          - link "Burdock Root Burdock Root Arctium lappa Medicinal blood purifier skin health" [ref=e534] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb0
+            - generic [ref=e535]:
+              - img "Burdock Root" [ref=e537]
+              - generic [ref=e539]:
+                - heading "Burdock Root" [level=3] [ref=e540]
+                - paragraph [ref=e541]: Arctium lappa
+                - generic [ref=e542]:
+                  - generic [ref=e543]: Medicinal
+                  - generic [ref=e544]: blood purifier
+                  - generic [ref=e545]: skin health
+          - link "Lemon Lemon Citrus limon Culinary vitamin c immunity" [ref=e546] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb1
+            - generic [ref=e547]:
+              - img "Lemon" [ref=e549]
+              - generic [ref=e551]:
+                - heading "Lemon" [level=3] [ref=e552]
+                - paragraph [ref=e553]: Citrus limon
+                - generic [ref=e554]:
+                  - generic [ref=e555]: Culinary
+                  - generic [ref=e556]: vitamin c
+                  - generic [ref=e557]: immunity
+          - link "Wheatgrass Wheatgrass Triticum aestivum Medicinal detox energy boost" [ref=e558] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb3
+            - generic [ref=e559]:
+              - img "Wheatgrass" [ref=e561]
+              - generic [ref=e563]:
+                - heading "Wheatgrass" [level=3] [ref=e564]
+                - paragraph [ref=e565]: Triticum aestivum
+                - generic [ref=e566]:
+                  - generic [ref=e567]: Medicinal
+                  - generic [ref=e568]: detox
+                  - generic [ref=e569]: energy boost
+          - link "Spirulina Spirulina Arthrospira platensis Medicinal energy boost protein" [ref=e570] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb5
+            - generic [ref=e571]:
+              - img "Spirulina" [ref=e573]
+              - generic [ref=e575]:
+                - heading "Spirulina" [level=3] [ref=e576]
+                - paragraph [ref=e577]: Arthrospira platensis
+                - generic [ref=e578]:
+                  - generic [ref=e579]: Medicinal
+                  - generic [ref=e580]: energy boost
+                  - generic [ref=e581]: protein
+          - link "Frankincense Frankincense Boswellia sacra Aromatic inflammation arthritis" [ref=e582] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb7
+            - generic [ref=e583]:
+              - img "Frankincense" [ref=e585]
+              - generic [ref=e587]:
+                - heading "Frankincense" [level=3] [ref=e588]
+                - paragraph [ref=e589]: Boswellia sacra
+                - generic [ref=e590]:
+                  - generic [ref=e591]: Aromatic
+                  - generic [ref=e592]: inflammation
+                  - generic [ref=e593]: arthritis
+          - link "Vetiver (Khus) Vetiver (Khus) Chrysopogon zizanioides Aromatic stress anxiety" [ref=e594] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cbf
+            - generic [ref=e595]:
+              - img "Vetiver (Khus)" [ref=e597]
+              - generic [ref=e599]:
+                - heading "Vetiver (Khus)" [level=3] [ref=e600]
+                - paragraph [ref=e601]: Chrysopogon zizanioides
+                - generic [ref=e602]:
+                  - generic [ref=e603]: Aromatic
+                  - generic [ref=e604]: stress
+                  - generic [ref=e605]: anxiety
+          - link "Sandalwood Sandalwood Santalum album Aromatic skin care acne" [ref=e606] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc0
+            - generic [ref=e607]:
+              - img "Sandalwood" [ref=e609]
+              - generic [ref=e611]:
+                - heading "Sandalwood" [level=3] [ref=e612]
+                - paragraph [ref=e613]: Santalum album
+                - generic [ref=e614]:
+                  - generic [ref=e615]: Aromatic
+                  - generic [ref=e616]: skin care
+                  - generic [ref=e617]: acne
+          - link "Patchouli Patchouli Pogostemon cablin Aromatic stress anxiety" [ref=e618] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc1
+            - generic [ref=e619]:
+              - img "Patchouli" [ref=e621]
+              - generic [ref=e623]:
+                - heading "Patchouli" [level=3] [ref=e624]
+                - paragraph [ref=e625]: Pogostemon cablin
+                - generic [ref=e626]:
+                  - generic [ref=e627]: Aromatic
+                  - generic [ref=e628]: stress
+                  - generic [ref=e629]: anxiety
+          - link "Kutki Kutki Picrorhiza kurroa Medicinal liver health jaundice" [ref=e630] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc6
+            - generic [ref=e631]:
+              - img "Kutki" [ref=e633]
+              - generic [ref=e635]:
+                - heading "Kutki" [level=3] [ref=e636]
+                - paragraph [ref=e637]: Picrorhiza kurroa
+                - generic [ref=e638]:
+                  - generic [ref=e639]: Medicinal
+                  - generic [ref=e640]: liver health
+                  - generic [ref=e641]: jaundice
+          - link "Kaunch Beej Kaunch Beej Mucuna pruriens Medicinal parkinsons libido" [ref=e642] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cca
+            - generic [ref=e643]:
+              - img "Kaunch Beej" [ref=e645]
+              - generic [ref=e647]:
+                - heading "Kaunch Beej" [level=3] [ref=e648]
+                - paragraph [ref=e649]: Mucuna pruriens
+                - generic [ref=e650]:
+                  - generic [ref=e651]: Medicinal
+                  - generic [ref=e652]: parkinsons
+                  - generic [ref=e653]: libido
+          - link "Chitrak Chitrak Plumbago zeylanica Medicinal metabolism digestion" [ref=e654] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ccd
+            - generic [ref=e655]:
+              - img "Chitrak" [ref=e657]
+              - generic [ref=e659]:
+                - heading "Chitrak" [level=3] [ref=e660]
+                - paragraph [ref=e661]: Plumbago zeylanica
+                - generic [ref=e662]:
+                  - generic [ref=e663]: Medicinal
+                  - generic [ref=e664]: metabolism
+                  - generic [ref=e665]: digestion
+          - link "Vasaka Vasaka Justicia adhatoda Medicinal cough asthma" [ref=e666] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cce
+            - generic [ref=e667]:
+              - img "Vasaka" [ref=e669]
+              - generic [ref=e671]:
+                - heading "Vasaka" [level=3] [ref=e672]
+                - paragraph [ref=e673]: Justicia adhatoda
+                - generic [ref=e674]:
+                  - generic [ref=e675]: Medicinal
+                  - generic [ref=e676]: cough
+                  - generic [ref=e677]: asthma
+          - link "Mullein Mullein Verbascum thapsus Medicinal cough lung health" [ref=e678] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd9
+            - generic [ref=e679]:
+              - img "Mullein" [ref=e681]
+              - generic [ref=e683]:
+                - heading "Mullein" [level=3] [ref=e684]
+                - paragraph [ref=e685]: Verbascum thapsus
+                - generic [ref=e686]:
+                  - generic [ref=e687]: Medicinal
+                  - generic [ref=e688]: cough
+                  - generic [ref=e689]: lung health
+          - link "Mugwort Mugwort Artemisia vulgaris Medicinal digestion menstrual pain" [ref=e690] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cda
+            - generic [ref=e691]:
+              - img "Mugwort" [ref=e693]
+              - generic [ref=e695]:
+                - heading "Mugwort" [level=3] [ref=e696]
+                - paragraph [ref=e697]: Artemisia vulgaris
+                - generic [ref=e698]:
+                  - generic [ref=e699]: Medicinal
+                  - generic [ref=e700]: digestion
+                  - generic [ref=e701]: menstrual pain
+          - link "Passionflower Passionflower Passiflora incarnata Medicinal anxiety insomnia" [ref=e702] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cdb
+            - generic [ref=e703]:
+              - img "Passionflower" [ref=e705]
+              - generic [ref=e707]:
+                - heading "Passionflower" [level=3] [ref=e708]
+                - paragraph [ref=e709]: Passiflora incarnata
+                - generic [ref=e710]:
+                  - generic [ref=e711]: Medicinal
+                  - generic [ref=e712]: anxiety
+                  - generic [ref=e713]: insomnia
+          - link "Rhodiola Rhodiola Rhodiola rosea Medicinal fatigue stress" [ref=e714] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cdc
+            - generic [ref=e715]:
+              - img "Rhodiola" [ref=e717]
+              - generic [ref=e719]:
+                - heading "Rhodiola" [level=3] [ref=e720]
+                - paragraph [ref=e721]: Rhodiola rosea
+                - generic [ref=e722]:
+                  - generic [ref=e723]: Medicinal
+                  - generic [ref=e724]: fatigue
+                  - generic [ref=e725]: stress
+          - link "Tulsi Tulsi Ocimum tenuiflorum Medicinal cough cold" [ref=e726] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c71
+            - generic [ref=e727]:
+              - img "Tulsi" [ref=e729]
+              - generic [ref=e731]:
+                - heading "Tulsi" [level=3] [ref=e732]
+                - paragraph [ref=e733]: Ocimum tenuiflorum
+                - generic [ref=e734]:
+                  - generic [ref=e735]: Medicinal
+                  - generic [ref=e736]: cough
+                  - generic [ref=e737]: cold
+          - link "Aloe Vera Aloe Vera Aloe barbadensis miller Medicinal skin burn rashes" [ref=e738] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c74
+            - generic [ref=e739]:
+              - img "Aloe Vera" [ref=e741]
+              - generic [ref=e743]:
+                - heading "Aloe Vera" [level=3] [ref=e744]
+                - paragraph [ref=e745]: Aloe barbadensis miller
+                - generic [ref=e746]:
+                  - generic [ref=e747]: Medicinal
+                  - generic [ref=e748]: skin burn
+                  - generic [ref=e749]: rashes
+          - link "Ashwagandha Ashwagandha Withania somnifera Medicinal stress anxiety" [ref=e750] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c77
+            - generic [ref=e751]:
+              - img "Ashwagandha" [ref=e753]
+              - generic [ref=e755]:
+                - heading "Ashwagandha" [level=3] [ref=e756]
+                - paragraph [ref=e757]: Withania somnifera
+                - generic [ref=e758]:
+                  - generic [ref=e759]: Medicinal
+                  - generic [ref=e760]: stress
+                  - generic [ref=e761]: anxiety
+          - link "Giloy Giloy Tinospora cordifolia Medicinal fever immunity" [ref=e762] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c78
+            - generic [ref=e763]:
+              - img "Giloy" [ref=e765]
+              - generic [ref=e767]:
+                - heading "Giloy" [level=3] [ref=e768]
+                - paragraph [ref=e769]: Tinospora cordifolia
+                - generic [ref=e770]:
+                  - generic [ref=e771]: Medicinal
+                  - generic [ref=e772]: fever
+                  - generic [ref=e773]: immunity
+          - link "Amla (Indian Gooseberry) Amla (Indian Gooseberry) Phyllanthus emblica Medicinal immunity vitamin c" [ref=e774] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c7f
+            - generic [ref=e775]:
+              - img "Amla (Indian Gooseberry)" [ref=e777]
+              - generic [ref=e779]:
+                - heading "Amla (Indian Gooseberry)" [level=3] [ref=e780]
+                - paragraph [ref=e781]: Phyllanthus emblica
+                - generic [ref=e782]:
+                  - generic [ref=e783]: Medicinal
+                  - generic [ref=e784]: immunity
+                  - generic [ref=e785]: vitamin c
+          - link "Cardamom Cardamom Elettaria cardamomum Culinary bad breath digestion" [ref=e786] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c8b
+            - generic [ref=e787]:
+              - img "Cardamom" [ref=e789]
+              - generic [ref=e791]:
+                - heading "Cardamom" [level=3] [ref=e792]
+                - paragraph [ref=e793]: Elettaria cardamomum
+                - generic [ref=e794]:
+                  - generic [ref=e795]: Culinary
+                  - generic [ref=e796]: bad breath
+                  - generic [ref=e797]: digestion
+          - link "Cinnamon Cinnamon Cinnamomum verum Culinary blood sugar diabetes" [ref=e798] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c8d
+            - generic [ref=e799]:
+              - img "Cinnamon" [ref=e801]
+              - generic [ref=e803]:
+                - heading "Cinnamon" [level=3] [ref=e804]
+                - paragraph [ref=e805]: Cinnamomum verum
+                - generic [ref=e806]:
+                  - generic [ref=e807]: Culinary
+                  - generic [ref=e808]: blood sugar
+                  - generic [ref=e809]: diabetes
+          - link "Bay Leaf Bay Leaf Laurus nobilis Culinary digestion gas" [ref=e810] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c8e
+            - generic [ref=e811]:
+              - img "Bay Leaf" [ref=e813]
+              - generic [ref=e815]:
+                - heading "Bay Leaf" [level=3] [ref=e816]
+                - paragraph [ref=e817]: Laurus nobilis
+                - generic [ref=e818]:
+                  - generic [ref=e819]: Culinary
+                  - generic [ref=e820]: digestion
+                  - generic [ref=e821]: gas
+          - link "Hibiscus Hibiscus Hibiscus sabdariffa / rosa-sinensis Medicinal high blood pressure cholesterol" [ref=e822] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c90
+            - generic [ref=e823]:
+              - img "Hibiscus" [ref=e825]
+              - generic [ref=e827]:
+                - heading "Hibiscus" [level=3] [ref=e828]
+                - paragraph [ref=e829]: Hibiscus sabdariffa / rosa-sinensis
+                - generic [ref=e830]:
+                  - generic [ref=e831]: Medicinal
+                  - generic [ref=e832]: high blood pressure
+                  - generic [ref=e833]: cholesterol
+          - link "Marigold Marigold Tagetes erecta Medicinal skin healing wounds" [ref=e834] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c93
+            - generic [ref=e835]:
+              - img "Marigold" [ref=e837]
+              - generic [ref=e839]:
+                - heading "Marigold" [level=3] [ref=e840]
+                - paragraph [ref=e841]: Tagetes erecta
+                - generic [ref=e842]:
+                  - generic [ref=e843]: Medicinal
+                  - generic [ref=e844]: skin healing
+                  - generic [ref=e845]: wounds
+          - link "Bibhitaki Bibhitaki Terminalia bellirica Medicinal respiratory health cough" [ref=e846] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c98
+            - generic [ref=e847]:
+              - img "Bibhitaki" [ref=e849]
+              - generic [ref=e851]:
+                - heading "Bibhitaki" [level=3] [ref=e852]
+                - paragraph [ref=e853]: Terminalia bellirica
+                - generic [ref=e854]:
+                  - generic [ref=e855]: Medicinal
+                  - generic [ref=e856]: respiratory health
+                  - generic [ref=e857]: cough
+          - link "Stevia Stevia Stevia rebaudiana Medicinal diabetes blood sugar" [ref=e858] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c9e
+            - generic [ref=e859]:
+              - img "Stevia" [ref=e861]
+              - generic [ref=e863]:
+                - heading "Stevia" [level=3] [ref=e864]
+                - paragraph [ref=e865]: Stevia rebaudiana
+                - generic [ref=e866]:
+                  - generic [ref=e867]: Medicinal
+                  - generic [ref=e868]: diabetes
+                  - generic [ref=e869]: blood sugar
+          - link "Ginkgo Biloba Ginkgo Biloba Ginkgo biloba Medicinal memory brain function" [ref=e870] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca1
+            - generic [ref=e871]:
+              - img "Ginkgo Biloba" [ref=e873]
+              - generic [ref=e875]:
+                - heading "Ginkgo Biloba" [level=3] [ref=e876]
+                - paragraph [ref=e877]: Ginkgo biloba
+                - generic [ref=e878]:
+                  - generic [ref=e879]: Medicinal
+                  - generic [ref=e880]: memory
+                  - generic [ref=e881]: brain function
+          - link "Valerian Root Valerian Root Valeriana officinalis Medicinal insomnia anxiety" [ref=e882] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca2
+            - generic [ref=e883]:
+              - img "Valerian Root" [ref=e885]
+              - generic [ref=e887]:
+                - heading "Valerian Root" [level=3] [ref=e888]
+                - paragraph [ref=e889]: Valeriana officinalis
+                - generic [ref=e890]:
+                  - generic [ref=e891]: Medicinal
+                  - generic [ref=e892]: insomnia
+                  - generic [ref=e893]: anxiety
+          - link "Chives Chives Allium schoenoprasum Culinary bone health vision" [ref=e894] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca8
+            - generic [ref=e895]:
+              - img "Chives" [ref=e897]
+              - generic [ref=e899]:
+                - heading "Chives" [level=3] [ref=e900]
+                - paragraph [ref=e901]: Allium schoenoprasum
+                - generic [ref=e902]:
+                  - generic [ref=e903]: Culinary
+                  - generic [ref=e904]: bone health
+                  - generic [ref=e905]: vision
+          - link "Catnip Catnip Nepeta cataria Aromatic relaxation insomnia" [ref=e906] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589caa
+            - generic [ref=e907]:
+              - img "Catnip" [ref=e909]
+              - generic [ref=e911]:
+                - heading "Catnip" [level=3] [ref=e912]
+                - paragraph [ref=e913]: Nepeta cataria
+                - generic [ref=e914]:
+                  - generic [ref=e915]: Aromatic
+                  - generic [ref=e916]: relaxation
+                  - generic [ref=e917]: insomnia
+          - link "Yarrow Yarrow Achillea millefolium Medicinal wound healing fever" [ref=e918] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cad
+            - generic [ref=e919]:
+              - img "Yarrow" [ref=e921]
+              - generic [ref=e923]:
+                - heading "Yarrow" [level=3] [ref=e924]
+                - paragraph [ref=e925]: Achillea millefolium
+                - generic [ref=e926]:
+                  - generic [ref=e927]: Medicinal
+                  - generic [ref=e928]: wound healing
+                  - generic [ref=e929]: fever
+          - link "Chlorella Chlorella Chlorella vulgaris Medicinal heavy metal detox immunity" [ref=e930] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb6
+            - generic [ref=e931]:
+              - img "Chlorella" [ref=e933]
+              - generic [ref=e935]:
+                - heading "Chlorella" [level=3] [ref=e936]
+                - paragraph [ref=e937]: Chlorella vulgaris
+                - generic [ref=e938]:
+                  - generic [ref=e939]: Medicinal
+                  - generic [ref=e940]: heavy metal detox
+                  - generic [ref=e941]: immunity
+          - link "Elderberry Elderberry Sambucus nigra Medicinal flu cold" [ref=e942] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb9
+            - generic [ref=e943]:
+              - img "Elderberry" [ref=e945]
+              - generic [ref=e947]:
+                - heading "Elderberry" [level=3] [ref=e948]
+                - paragraph [ref=e949]: Sambucus nigra
+                - generic [ref=e950]:
+                  - generic [ref=e951]: Medicinal
+                  - generic [ref=e952]: flu
+                  - generic [ref=e953]: cold
+          - link "Tamarind Tamarind Tamarindus indica Culinary constipation digestion" [ref=e954] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cbd
+            - generic [ref=e955]:
+              - img "Tamarind" [ref=e957]
+              - generic [ref=e959]:
+                - heading "Tamarind" [level=3] [ref=e960]
+                - paragraph [ref=e961]: Tamarindus indica
+                - generic [ref=e962]:
+                  - generic [ref=e963]: Culinary
+                  - generic [ref=e964]: constipation
+                  - generic [ref=e965]: digestion
+          - link "Shankhpushpi Shankhpushpi Convolvulus prostratus Medicinal memory brain fog" [ref=e966] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc2
+            - generic [ref=e967]:
+              - img "Shankhpushpi" [ref=e969]
+              - generic [ref=e971]:
+                - heading "Shankhpushpi" [level=3] [ref=e972]
+                - paragraph [ref=e973]: Convolvulus prostratus
+                - generic [ref=e974]:
+                  - generic [ref=e975]: Medicinal
+                  - generic [ref=e976]: memory
+                  - generic [ref=e977]: brain fog
+          - link "Arjuna Arjuna Terminalia arjuna Medicinal heart health blood pressure" [ref=e978] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc4
+            - generic [ref=e979]:
+              - img "Arjuna" [ref=e981]
+              - generic [ref=e983]:
+                - heading "Arjuna" [level=3] [ref=e984]
+                - paragraph [ref=e985]: Terminalia arjuna
+                - generic [ref=e986]:
+                  - generic [ref=e987]: Medicinal
+                  - generic [ref=e988]: heart health
+                  - generic [ref=e989]: blood pressure
+          - link "Sarpgandha Sarpgandha Rauwolfia serpentina Medicinal high blood pressure anxiety" [ref=e990] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ccf
+            - generic [ref=e991]:
+              - img "Sarpgandha" [ref=e993]
+              - generic [ref=e995]:
+                - heading "Sarpgandha" [level=3] [ref=e996]
+                - paragraph [ref=e997]: Rauwolfia serpentina
+                - generic [ref=e998]:
+                  - generic [ref=e999]: Medicinal
+                  - generic [ref=e1000]: high blood pressure
+                  - generic [ref=e1001]: anxiety
+          - link "Poppy Seed (Khas Khas) Poppy Seed (Khas Khas) Papaver somniferum Culinary cooling insomnia" [ref=e1002] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd2
+            - generic [ref=e1003]:
+              - img "Poppy Seed (Khas Khas)" [ref=e1005]
+              - generic [ref=e1007]:
+                - heading "Poppy Seed (Khas Khas)" [level=3] [ref=e1008]
+                - paragraph [ref=e1009]: Papaver somniferum
+                - generic [ref=e1010]:
+                  - generic [ref=e1011]: Culinary
+                  - generic [ref=e1012]: cooling
+                  - generic [ref=e1013]: insomnia
+          - link "Sesame Seed (Til) Sesame Seed (Til) Sesamum indicum Culinary bone health calcium" [ref=e1014] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd3
+            - generic [ref=e1015]:
+              - img "Sesame Seed (Til)" [ref=e1017]
+              - generic [ref=e1019]:
+                - heading "Sesame Seed (Til)" [level=3] [ref=e1020]
+                - paragraph [ref=e1021]: Sesamum indicum
+                - generic [ref=e1022]:
+                  - generic [ref=e1023]: Culinary
+                  - generic [ref=e1024]: bone health
+                  - generic [ref=e1025]: calcium
+          - link "Caraway Caraway Carum carvi Culinary heartburn bloating" [ref=e1026] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd4
+            - generic [ref=e1027]:
+              - img "Caraway" [ref=e1029]
+              - generic [ref=e1031]:
+                - heading "Caraway" [level=3] [ref=e1032]
+                - paragraph [ref=e1033]: Carum carvi
+                - generic [ref=e1034]:
+                  - generic [ref=e1035]: Culinary
+                  - generic [ref=e1036]: heartburn
+                  - generic [ref=e1037]: bloating
+          - link "Lovage Lovage Levisticum officinale Culinary digestion gas" [ref=e1038] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd5
+            - generic [ref=e1039]:
+              - img "Lovage" [ref=e1041]
+              - generic [ref=e1043]:
+                - heading "Lovage" [level=3] [ref=e1044]
+                - paragraph [ref=e1045]: Levisticum officinale
+                - generic [ref=e1046]:
+                  - generic [ref=e1047]: Culinary
+                  - generic [ref=e1048]: digestion
+                  - generic [ref=e1049]: gas
+          - link "Marjoram Marjoram Origanum majorana Culinary digestion stress" [ref=e1050] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd6
+            - generic [ref=e1051]:
+              - img "Marjoram" [ref=e1053]
+              - generic [ref=e1055]:
+                - heading "Marjoram" [level=3] [ref=e1056]
+                - paragraph [ref=e1057]: Origanum majorana
+                - generic [ref=e1058]:
+                  - generic [ref=e1059]: Culinary
+                  - generic [ref=e1060]: digestion
+                  - generic [ref=e1061]: stress
+          - link "Angelica Angelica Angelica archangelica Medicinal digestion gas" [ref=e1062] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cd7
+            - generic [ref=e1063]:
+              - img "Angelica" [ref=e1065]
+              - generic [ref=e1067]:
+                - heading "Angelica" [level=3] [ref=e1068]
+                - paragraph [ref=e1069]: Angelica archangelica
+                - generic [ref=e1070]:
+                  - generic [ref=e1071]: Medicinal
+                  - generic [ref=e1072]: digestion
+                  - generic [ref=e1073]: gas
+          - link "Ginger Ginger Zingiber officinale Culinary nausea indigestion" [ref=e1074] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c75
+            - generic [ref=e1075]:
+              - img "Ginger" [ref=e1077]
+              - generic [ref=e1079]:
+                - heading "Ginger" [level=3] [ref=e1080]
+                - paragraph [ref=e1081]: Zingiber officinale
+                - generic [ref=e1082]:
+                  - generic [ref=e1083]: Culinary
+                  - generic [ref=e1084]: nausea
+                  - generic [ref=e1085]: indigestion
+          - link "Turmeric Turmeric Curcuma longa Medicinal inflammation joint pain" [ref=e1086] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c76
+            - generic [ref=e1087]:
+              - img "Turmeric" [ref=e1089]
+              - generic [ref=e1091]:
+                - heading "Turmeric" [level=3] [ref=e1092]
+                - paragraph [ref=e1093]: Curcuma longa
+                - generic [ref=e1094]:
+                  - generic [ref=e1095]: Medicinal
+                  - generic [ref=e1096]: inflammation
+                  - generic [ref=e1097]: joint pain
+          - link "Moringa Moringa Moringa oleifera Medicinal malnutrition energy boost" [ref=e1098] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c7c
+            - generic [ref=e1099]:
+              - img "Moringa" [ref=e1101]
+              - generic [ref=e1103]:
+                - heading "Moringa" [level=3] [ref=e1104]
+                - paragraph [ref=e1105]: Moringa oleifera
+                - generic [ref=e1106]:
+                  - generic [ref=e1107]: Medicinal
+                  - generic [ref=e1108]: malnutrition
+                  - generic [ref=e1109]: energy boost
+          - link "Shatavari Shatavari Asparagus racemosus Medicinal hormone balance menopause" [ref=e1110] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c7e
+            - generic [ref=e1111]:
+              - img "Shatavari" [ref=e1113]
+              - generic [ref=e1115]:
+                - heading "Shatavari" [level=3] [ref=e1116]
+                - paragraph [ref=e1117]: Asparagus racemosus
+                - generic [ref=e1118]:
+                  - generic [ref=e1119]: Medicinal
+                  - generic [ref=e1120]: hormone balance
+                  - generic [ref=e1121]: menopause
+          - link "Thyme Thyme Thymus vulgaris Culinary cough bronchitis" [ref=e1122] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c81
+            - generic [ref=e1123]:
+              - img "Thyme" [ref=e1125]
+              - generic [ref=e1127]:
+                - heading "Thyme" [level=3] [ref=e1128]
+                - paragraph [ref=e1129]: Thymus vulgaris
+                - generic [ref=e1130]:
+                  - generic [ref=e1131]: Culinary
+                  - generic [ref=e1132]: cough
+                  - generic [ref=e1133]: bronchitis
+          - link "Sage Sage Salvia officinalis Culinary memory sore throat" [ref=e1134] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c82
+            - generic [ref=e1135]:
+              - img "Sage" [ref=e1137]
+              - generic [ref=e1139]:
+                - heading "Sage" [level=3] [ref=e1140]
+                - paragraph [ref=e1141]: Salvia officinalis
+                - generic [ref=e1142]:
+                  - generic [ref=e1143]: Culinary
+                  - generic [ref=e1144]: memory
+                  - generic [ref=e1145]: sore throat
+          - link "Lavender Lavender Lavandula angustifolia Aromatic anxiety insomnia" [ref=e1146] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c83
+            - generic [ref=e1147]:
+              - img "Lavender" [ref=e1149]
+              - generic [ref=e1151]:
+                - heading "Lavender" [level=3] [ref=e1152]
+                - paragraph [ref=e1153]: Lavandula angustifolia
+                - generic [ref=e1154]:
+                  - generic [ref=e1155]: Aromatic
+                  - generic [ref=e1156]: anxiety
+                  - generic [ref=e1157]: insomnia
+          - link "Echinacea Echinacea Echinacea purpurea Medicinal cold flu" [ref=e1158] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c85
+            - generic [ref=e1159]:
+              - img "Echinacea" [ref=e1161]
+              - generic [ref=e1163]:
+                - heading "Echinacea" [level=3] [ref=e1164]
+                - paragraph [ref=e1165]: Echinacea purpurea
+                - generic [ref=e1166]:
+                  - generic [ref=e1167]: Medicinal
+                  - generic [ref=e1168]: cold
+                  - generic [ref=e1169]: flu
+          - link "Fennel Fennel Foeniculum vulgare Culinary bloating gas" [ref=e1170] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c89
+            - generic [ref=e1171]:
+              - img "Fennel" [ref=e1173]
+              - generic [ref=e1175]:
+                - heading "Fennel" [level=3] [ref=e1176]
+                - paragraph [ref=e1177]: Foeniculum vulgare
+                - generic [ref=e1178]:
+                  - generic [ref=e1179]: Culinary
+                  - generic [ref=e1180]: bloating
+                  - generic [ref=e1181]: gas
+          - link "Cumin Cumin Cuminum cyminum Culinary digestion ibs" [ref=e1182] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c8a
+            - generic [ref=e1183]:
+              - img "Cumin" [ref=e1185]
+              - generic [ref=e1187]:
+                - heading "Cumin" [level=3] [ref=e1188]
+                - paragraph [ref=e1189]: Cuminum cyminum
+                - generic [ref=e1190]:
+                  - generic [ref=e1191]: Culinary
+                  - generic [ref=e1192]: digestion
+                  - generic [ref=e1193]: ibs
+          - link "Rosemary Rosemary Salvia rosmarinus Aromatic memory concentration" [ref=e1194] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c8f
+            - generic [ref=e1195]:
+              - img "Rosemary" [ref=e1197]
+              - generic [ref=e1199]:
+                - heading "Rosemary" [level=3] [ref=e1200]
+                - paragraph [ref=e1201]: Salvia rosmarinus
+                - generic [ref=e1202]:
+                  - generic [ref=e1203]: Aromatic
+                  - generic [ref=e1204]: memory
+                  - generic [ref=e1205]: concentration
+          - link "Dill Dill Anethum graveolens Culinary digestion insomnia" [ref=e1206] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c99
+            - generic [ref=e1207]:
+              - img "Dill" [ref=e1209]
+              - generic [ref=e1211]:
+                - heading "Dill" [level=3] [ref=e1212]
+                - paragraph [ref=e1213]: Anethum graveolens
+                - generic [ref=e1214]:
+                  - generic [ref=e1215]: Culinary
+                  - generic [ref=e1216]: digestion
+                  - generic [ref=e1217]: insomnia
+          - link "Cilantro Cilantro Coriandrum sativum Culinary heavy metal detox digestion" [ref=e1218] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c9b
+            - generic [ref=e1219]:
+              - img "Cilantro" [ref=e1221]
+              - generic [ref=e1223]:
+                - heading "Cilantro" [level=3] [ref=e1224]
+                - paragraph [ref=e1225]: Coriandrum sativum
+                - generic [ref=e1226]:
+                  - generic [ref=e1227]: Culinary
+                  - generic [ref=e1228]: heavy metal detox
+                  - generic [ref=e1229]: digestion
+          - link "Mustard Seed Mustard Seed Brassica juncea Culinary inflammation muscle pain" [ref=e1230] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c9c
+            - generic [ref=e1231]:
+              - img "Mustard Seed" [ref=e1233]
+              - generic [ref=e1235]:
+                - heading "Mustard Seed" [level=3] [ref=e1236]
+                - paragraph [ref=e1237]: Brassica juncea
+                - generic [ref=e1238]:
+                  - generic [ref=e1239]: Culinary
+                  - generic [ref=e1240]: inflammation
+                  - generic [ref=e1241]: muscle pain
+          - link "Black Pepper Black Pepper Piper nigrum Culinary digestion nutrient absorption" [ref=e1242] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c9d
+            - generic [ref=e1243]:
+              - img "Black Pepper" [ref=e1245]
+              - generic [ref=e1247]:
+                - heading "Black Pepper" [level=3] [ref=e1248]
+                - paragraph [ref=e1249]: Piper nigrum
+                - generic [ref=e1250]:
+                  - generic [ref=e1251]: Culinary
+                  - generic [ref=e1252]: digestion
+                  - generic [ref=e1253]: nutrient absorption
+          - link "Peppermint Peppermint Mentha × piperita Aromatic ibs headache" [ref=e1254] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589c9f
+            - generic [ref=e1255]:
+              - img "Peppermint" [ref=e1257]
+              - generic [ref=e1259]:
+                - heading "Peppermint" [level=3] [ref=e1260]
+                - paragraph [ref=e1261]: Mentha × piperita
+                - generic [ref=e1262]:
+                  - generic [ref=e1263]: Aromatic
+                  - generic [ref=e1264]: ibs
+                  - generic [ref=e1265]: headache
+          - link "Nutmeg Nutmeg Myristica fragrans Culinary insomnia pain relief" [ref=e1266] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca6
+            - generic [ref=e1267]:
+              - img "Nutmeg" [ref=e1269]
+              - generic [ref=e1271]:
+                - heading "Nutmeg" [level=3] [ref=e1272]
+                - paragraph [ref=e1273]: Myristica fragrans
+                - generic [ref=e1274]:
+                  - generic [ref=e1275]: Culinary
+                  - generic [ref=e1276]: insomnia
+                  - generic [ref=e1277]: pain relief
+          - link "Tarragon Tarragon Artemisia dracunculus Culinary digestion blood sugar" [ref=e1278] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ca7
+            - generic [ref=e1279]:
+              - img "Tarragon" [ref=e1281]
+              - generic [ref=e1283]:
+                - heading "Tarragon" [level=3] [ref=e1284]
+                - paragraph [ref=e1285]: Artemisia dracunculus
+                - generic [ref=e1286]:
+                  - generic [ref=e1287]: Culinary
+                  - generic [ref=e1288]: digestion
+                  - generic [ref=e1289]: blood sugar
+          - link "Hops Hops Humulus lupulus Medicinal insomnia anxiety" [ref=e1290] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cab
+            - generic [ref=e1291]:
+              - img "Hops" [ref=e1293]
+              - generic [ref=e1295]:
+                - heading "Hops" [level=3] [ref=e1296]
+                - paragraph [ref=e1297]: Humulus lupulus
+                - generic [ref=e1298]:
+                  - generic [ref=e1299]: Medicinal
+                  - generic [ref=e1300]: insomnia
+                  - generic [ref=e1301]: anxiety
+          - link "Comfrey Comfrey Symphytum officinale Medicinal wound healing sprains" [ref=e1302] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cae
+            - generic [ref=e1303]:
+              - img "Comfrey" [ref=e1305]
+              - generic [ref=e1307]:
+                - heading "Comfrey" [level=3] [ref=e1308]
+                - paragraph [ref=e1309]: Symphytum officinale
+                - generic [ref=e1310]:
+                  - generic [ref=e1311]: Medicinal
+                  - generic [ref=e1312]: wound healing
+                  - generic [ref=e1313]: sprains
+          - link "Pomegranate Pomegranate Punica granatum Medicinal heart health antioxidant" [ref=e1314] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb2
+            - generic [ref=e1315]:
+              - img "Pomegranate" [ref=e1317]
+              - generic [ref=e1319]:
+                - heading "Pomegranate" [level=3] [ref=e1320]
+                - paragraph [ref=e1321]: Punica granatum
+                - generic [ref=e1322]:
+                  - generic [ref=e1323]: Medicinal
+                  - generic [ref=e1324]: heart health
+                  - generic [ref=e1325]: antioxidant
+          - link "Barley Grass Barley Grass Hordeum vulgare Medicinal detox immunity" [ref=e1326] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb4
+            - generic [ref=e1327]:
+              - img "Barley Grass" [ref=e1329]
+              - generic [ref=e1331]:
+                - heading "Barley Grass" [level=3] [ref=e1332]
+                - paragraph [ref=e1333]: Hordeum vulgare
+                - generic [ref=e1334]:
+                  - generic [ref=e1335]: Medicinal
+                  - generic [ref=e1336]: detox
+                  - generic [ref=e1337]: immunity
+          - link "Myrrh Myrrh Commiphora myrrha Aromatic antiseptic sore throat" [ref=e1338] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cb8
+            - generic [ref=e1339]:
+              - img "Myrrh" [ref=e1341]
+              - generic [ref=e1343]:
+                - heading "Myrrh" [level=3] [ref=e1344]
+                - paragraph [ref=e1345]: Commiphora myrrha
+                - generic [ref=e1346]:
+                  - generic [ref=e1347]: Aromatic
+                  - generic [ref=e1348]: antiseptic
+                  - generic [ref=e1349]: sore throat
+          - link "Star Anise Star Anise Illicium verum Culinary flu cough" [ref=e1350] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cbb
+            - generic [ref=e1351]:
+              - img "Star Anise" [ref=e1353]
+              - generic [ref=e1355]:
+                - heading "Star Anise" [level=3] [ref=e1356]
+                - paragraph [ref=e1357]: Illicium verum
+                - generic [ref=e1358]:
+                  - generic [ref=e1359]: Culinary
+                  - generic [ref=e1360]: flu
+                  - generic [ref=e1361]: cough
+          - link "Kokum Kokum Garcinia indica Culinary acidity digestion" [ref=e1362] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cbe
+            - generic [ref=e1363]:
+              - img "Kokum" [ref=e1365]
+              - generic [ref=e1367]:
+                - heading "Kokum" [level=3] [ref=e1368]
+                - paragraph [ref=e1369]: Garcinia indica
+                - generic [ref=e1370]:
+                  - generic [ref=e1371]: Culinary
+                  - generic [ref=e1372]: acidity
+                  - generic [ref=e1373]: digestion
+          - link "Safed Musli Safed Musli Chlorophytum borivilianum Medicinal vitality libido" [ref=e1374] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589cc9
+            - generic [ref=e1375]:
+              - img "Safed Musli" [ref=e1377]
+              - generic [ref=e1379]:
+                - heading "Safed Musli" [level=3] [ref=e1380]
+                - paragraph [ref=e1381]: Chlorophytum borivilianum
+                - generic [ref=e1382]:
+                  - generic [ref=e1383]: Medicinal
+                  - generic [ref=e1384]: vitality
+                  - generic [ref=e1385]: libido
+          - link "Gokshura Gokshura Tribulus terrestris Medicinal kidney health uti" [ref=e1386] [cursor=pointer]:
+            - /url: /plant/68ecaf70f30b546537589ccb
+            - generic [ref=e1387]:
+              - img "Gokshura" [ref=e1389]
+              - generic [ref=e1391]:
+                - heading "Gokshura" [level=3] [ref=e1392]
+                - paragraph [ref=e1393]: Tribulus terrestris
+                - generic [ref=e1394]:
+                  - generic [ref=e1395]: Medicinal
+                  - generic [ref=e1396]: kidney health
+                  - generic [ref=e1397]: uti
+  - button "AskVeda" [ref=e10] [cursor=pointer]:
+    - img [ref=e11]
+    - generic [ref=e14]: AskVeda
